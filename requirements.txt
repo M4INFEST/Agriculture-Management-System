@@ -1,0 +1,14 @@
+numpy
+opencv-python
+Pillow
+flask
+flask-cors
+requests
+transformers
+ultralytics
+torch
+cryptography
+pyserial
+pyttsx3
+joblib
+scikit-learn

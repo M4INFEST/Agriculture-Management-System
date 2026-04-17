@@ -1,0 +1,3 @@
+[2026-03-21 15:20:38] EMERGENCY_STOP | Farmer: system | Device: DESKTOP-L6METBB | Details: {"reason": "manual", "is_emergency": true}
+[2026-03-21 15:20:38] EMERGENCY_STOP | Farmer: 5e2581cf | Device: DESKTOP-L6METBB | Details: {"reason": "manual", "status": "EMERGENCY_STOP", "sim": true}
+[2026-03-21 15:20:48] EMERGENCY_RESET | Farmer: system | Device: DESKTOP-L6METBB | Details: {"is_emergency": false}

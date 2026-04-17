@@ -1,0 +1,68 @@
+{
+  "chain_id": "84c4775c-2dde-4a1c-801e-efdcd335ab89",
+  "created": "2026-03-21T14:20:27.956910",
+  "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "blocks": [
+    {
+      "event_id": "bc08f4c2-b2fd-4f2d-a375-5177069d8b5a",
+      "event_type": "EMERGENCY_STOP",
+      "timestamp": "2026-03-21T15:20:38.201606",
+      "farmer_id": "system",
+      "device_id": "DESKTOP-L6METBB",
+      "location": {
+        "latitude": 11.007523844199659,
+        "longitude": 76.9507773532888,
+        "altitude": 0.0,
+        "accuracy": 5.0,
+        "timestamp": "2026-03-21 15:20:38.201606"
+      },
+      "details": {
+        "reason": "manual",
+        "is_emergency": true
+      },
+      "digital_signature": "bea415dc24e6074db13ab8b0f826ccc35ce149471752ed93e833b7e70df04455ac4f308d4a2dfaf8b73e2553a021cf55905ae9d2d3991fe89909a6b49d6d4b02",
+      "block_index": 0,
+      "timestamp_added": "2026-03-21T15:20:38.225539",
+      "hash": "2bc178fb226157173535bff02f3cf0c43e728101948e76003e8dd61992db8509"
+    },
+    {
+      "event_id": "5aaac196-185a-40bf-9b18-5c28376399e2",
+      "event_type": "EMERGENCY_STOP",
+      "timestamp": "2026-03-21T15:20:38.301336",
+      "farmer_id": "5e2581cf",
+      "device_id": "DESKTOP-L6METBB",
+      "location": null,
+      "details": {
+        "reason": "manual",
+        "status": "EMERGENCY_STOP",
+        "sim": true
+      },
+      "digital_signature": "b1541973071b165949483528a216e62ff0e5c16810b46fc85f9b10a6850bdeaa2ac6dd26dfca946b239a318113b511bfc50d72c4c53d0a610ab0d91e27ff5b02",
+      "block_index": 1,
+      "timestamp_added": "2026-03-21T15:20:38.301336",
+      "hash": "9413a1c84f1865d0dd30b747a8c1fd2a4639aba1df9c679f7c25f7b8509018cf"
+    },
+    {
+      "event_id": "75703476-1849-4af5-bce5-5ec5aa9d9724",
+      "event_type": "EMERGENCY_RESET",
+      "timestamp": "2026-03-21T15:20:48.850756",
+      "farmer_id": "system",
+      "device_id": "DESKTOP-L6METBB",
+      "location": {
+        "latitude": 11.009842841762458,
+        "longitude": 76.95824931638141,
+        "altitude": 0.0,
+        "accuracy": 5.0,
+        "timestamp": "2026-03-21 15:20:48.849759"
+      },
+      "details": {
+        "is_emergency": false
+      },
+      "digital_signature": "185aba675649183268f43bf31b9d3711cf3f4851a2471d8f41d5561397f23fd17749eb36df656ffe17007af74a20ad72d80d9d2578c28bb6d9b6c2c96d3d140e",
+      "block_index": 2,
+      "timestamp_added": "2026-03-21T15:20:48.850756",
+      "hash": "7618e5b2c9be4592d48c8fb1c18014d7bf5e3e40a6db367dadf023114d7a1362"
+    }
+  ],
+  "block_count": 3
+}

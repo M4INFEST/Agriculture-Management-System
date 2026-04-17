@@ -1,0 +1,135 @@
+# ============================================================================
+# FIELD OS ∞ — AI Smart Backpack Pest Sprayer
+# Complete Requirements File  |  Version 4.1.0
+# Tamil Nadu Agricultural Compliance 2024
+# Python 3.8+ required  (3.10 or 3.11 recommended)
+# ============================================================================
+# Install all:        pip install -r requirements.txt
+# Install core only:  pip install -r requirements.txt --no-deps
+# Upgrade all:        pip install -r requirements.txt --upgrade
+# ============================================================================
+
+
+# ============================================================================
+# SECTION A — CORE (REQUIRED — app will NOT start without these)
+# ============================================================================
+
+# Web framework
+Flask>=2.3.0,<4.0.0
+Flask-CORS>=4.0.0
+
+# HTTP requests (inference server calls, IP geolocation, weather API)
+requests>=2.28.0
+
+# Image processing — pest detection pipeline
+numpy>=1.24.0
+opencv-python>=4.8.0
+Pillow>=10.0.0
+
+# AES-256 encryption — audit trail signing, database backup encryption
+cryptography>=41.0.0
+
+
+# ============================================================================
+# SECTION B — AI / MACHINE LEARNING (OPTIONAL but strongly recommended)
+# Install for real model inference instead of mock detections
+# ============================================================================
+
+# PyTorch — required by both transformers and ultralytics
+# CPU-only (lighter, no CUDA needed):
+torch>=2.0.0
+torchvision>=0.15.0
+
+# HuggingFace — plant disease classification (MobileNetV2, EfficientNet)
+transformers>=4.30.0
+accelerate>=0.20.0
+
+# YOLOv8 — real-time pest detection (foduucom plant-leaf-detection model)
+ultralytics>=8.0.0
+
+
+# ============================================================================
+# SECTION C — HARDWARE / EMBEDDED (OPTIONAL — only needed on real device)
+# ============================================================================
+
+# GPS hardware — NMEA serial GPS module (lazy-imported in GPSTracker)
+pyserial>=3.5
+
+# Text-to-speech — Tamil / Hindi / English voice alerts
+pyttsx3>=2.90
+
+# Raspberry Pi GPIO — pump, nozzle, emergency stop relay control
+# NOTE: Only install on Raspberry Pi hardware. Will fail on Windows/Mac.
+# RPi.GPIO>=0.7.1
+
+# I2C sensor bus — pressure sensor, temperature sensor (SMBus protocol)
+# NOTE: Linux only (Raspberry Pi / Jetson Nano)
+# smbus2>=0.4.2
+
+# SPI bus — some sensor modules use SPI instead of I2C
+# NOTE: Linux only
+# spidev>=3.6
+
+
+# ============================================================================
+# SECTION D — DATABASE & STORAGE
+# ============================================================================
+
+# SQLite3 is built into Python standard library — no install needed.
+# The following are used for database tooling/inspection during development:
+
+# DB browser CLI (optional, for inspecting field_data.db)
+# sqlite-utils>=3.30
+
+
+# ============================================================================
+# SECTION E — UTILITIES & PRODUCTIVITY
+# ============================================================================
+
+# Pretty terminal output for startup banner (optional)
+colorama>=0.4.6
+
+# Progress bars for batch operations (optional)
+tqdm>=4.65.0
+
+# Environment variable management — OPENWEATHER_API_KEY, FIELDOS_SECRET
+python-dotenv>=1.0.0
+
+# Data validation (used if you extend the API with Pydantic models)
+# pydantic>=2.0.0
+
+
+# ============================================================================
+# SECTION F — PRODUCTION SERVER (use instead of Flask dev server)
+# ============================================================================
+
+# WSGI production server — replaces flask run for deployment
+gunicorn>=21.0.0
+
+# OR use waitress on Windows (gunicorn is Linux/Mac only):
+# waitress>=2.1.2
+
+
+# ============================================================================
+# SECTION G — DEVELOPMENT & TESTING (install with pip install -r requirements-dev.txt)
+# ============================================================================
+
+# Unit testing
+# pytest>=7.4.0
+# pytest-cov>=4.1.0
+
+# Code formatting
+# black>=23.0.0
+# flake8>=6.0.0
+
+# Type checking
+# mypy>=1.4.0
+
+# API testing
+# httpx>=0.24.0
+
+
+# ============================================================================
+# PINNED VERSIONS (for exact reproducibility on production device)
+# Run:  pip freeze > requirements-pinned.txt   after successful install
+# ============================================================================

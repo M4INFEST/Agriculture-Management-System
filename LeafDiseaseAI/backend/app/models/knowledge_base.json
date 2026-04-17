@@ -1,0 +1,22 @@
+{
+  "powdery_mildew": {
+    "name": "Powdery Mildew",
+    "pests": ["aphids", "thrips"],
+    "recommendation": "Apply neem oil or sulfur-based fungicide, improve air circulation"
+  },
+  "leaf_rust": {
+    "name": "Leaf Rust",
+    "pests": ["spider mites", "fungal vectors"],
+    "recommendation": "Remove infected leaves, apply copper-based fungicides, use resistant varieties"
+  },
+  "bacterial_blight": {
+    "name": "Bacterial Blight",
+    "pests": ["leafhoppers", "whiteflies"],
+    "recommendation": "Avoid overhead watering, apply copper hydroxide, prune infected areas"
+  },
+  "healthy": {
+    "name": "Healthy",
+    "pests": [],
+    "recommendation": "Continue standard care procedures"
+  }
+}

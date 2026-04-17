@@ -1,0 +1,22 @@
+{
+  "database_path": "field_data.db",
+  "audit_path": "audit_trail",
+  "model_type": "ensemble",
+  "simulate_hardware": true,
+  "language": "tamil",
+  "safety_checks_enabled": true,
+  "offline_mode": true,
+  "debug_mode": false,
+  "auto_backup_hours": 24,
+  "max_spray_area_per_day": 10.0,
+  "api_timeout": 30,
+  "max_workers": 4,
+  "enable_ml_models": false,
+  "log_level": "INFO",
+  "sensor_poll_interval": 1.0,
+  "safety_failure_threshold": 5,
+  "emergency_contact": {
+    "phone": "+91 1234567890",
+    "email": "emergency@fieldos.com"
+  }
+}

@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  # ─── Message Broker: Redis (event-driven core) ──────────────────────────────
+  redis_broker:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # ─── Cloud Engine: Heavy GPU FastAPI Microservice ───────────────────────────
+  cloud_api:
+    build:
+      context: .
+      dockerfile: cloud_node/Dockerfile
+    ports:
+      - "8001:8001"
+    depends_on:
+      redis_broker:
+        condition: service_healthy
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    environment:
+      - REDIS_URL=redis://redis_broker:6379/0
+      - PYTHONPATH=/app
+
+  # ─── Cloud Engine: Celery GPU Worker ────────────────────────────────────────
+  cloud_worker:
+    build:
+      context: .
+      dockerfile: cloud_node/Dockerfile
+    command: celery -A cloud_node.worker worker --loglevel=info -Q gpu_heavy --concurrency=1
+    depends_on:
+      redis_broker:
+        condition: service_healthy
+      cloud_api:
+        condition: service_started
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    environment:
+      - REDIS_URL=redis://redis_broker:6379/0
+      - PYTHONPATH=/app
+
+  # ─── Local Edge Gateway ──────────────────────────────────────────────────────
+  local_api:
+    build:
+      context: .
+      dockerfile: local_node/Dockerfile
+    ports:
+      - "8000:8000"
+    depends_on:
+      redis_broker:
+        condition: service_healthy
+      cloud_api:
+        condition: service_started
+    environment:
+      - REDIS_URL=redis://redis_broker:6379/0
+      - CLOUD_API_URL=http://cloud_api:8001
+      - PYTHONPATH=/app
