@@ -44,3 +44,8 @@ Thumbs.db
 logs/
 data/
 outputs/
+
+# Environment Variables
+.env
+.env.*
+!.env.example
