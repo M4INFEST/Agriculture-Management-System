@@ -98,7 +98,7 @@ import hashlib
 import struct
 from abc import ABC, abstractmethod
 from concurrent.futures import ThreadPoolExecutor, as_completed, Future
-from threading import Thread, Event, Lock as ThreadLock, Semaphore
+from threading import Thread, Event, Lock as ThreadLock, Semaphore, RLock
 from queue import Queue, PriorityQueue
 import queue
 
@@ -212,11 +212,11 @@ if _AI_DIR not in sys.path:
     sys.path.insert(0, _AI_DIR)
 
 try:
-    from inference_pipeline import predict_api, ModelRegistry
-    import inference_pipeline as _ip
-    from model_monitor    import get_recent_performance
-    from prediction_cache import cache_stats
-    from input_validator  import FIELD_RULES, VALID_CATEGORICALS
+    from inference_pipeline import predict_api, ModelRegistry  # type: ignore
+    import inference_pipeline as _ip  # type: ignore
+    from model_monitor    import get_recent_performance  # type: ignore
+    from prediction_cache import cache_stats  # type: ignore
+    from input_validator  import FIELD_RULES, VALID_CATEGORICALS  # type: ignore
     _ip.MODEL_DIR = os.path.join(os.path.dirname(__file__), 'models')
 except ImportError as ie:
     log.warning(f"AI Inference Pipeline import failed: {ie}")
@@ -224,7 +224,7 @@ except ImportError as ie:
     ModelRegistry = None
 
 try:
-    from feedback_loop import create_feedback, store_feedback, feedback_stats
+    from feedback_loop import create_feedback, store_feedback, feedback_stats  # type: ignore
 except ImportError:
     feedback_stats = None
 
@@ -4726,6 +4726,42 @@ log = logging.getLogger("fieldos.chemical")
 
 
 # ── Internal TTL cache (same pattern as Section 9's _TTLLRUCache) ──────────
+
+
+# ── Fallback bio options (used when CropPestDatabase has no match) ───────
+
+_BIO_FALLBACKS: List[Dict[str, Any]] = [
+    {
+        "chemical_name":   "Neem Oil (Azadirachtin 1500 ppm)",
+        "chemical_tamil":  "வேப்பெண்ணெய்",
+        "type":            "bio",
+        "dosage_ml_per_L": 3.0,
+        "max_conc_pct":    2.0,
+        "pre_harvest_days": 3,
+        "source":          "fallback_bio",
+        "efficacy_score":  0.70,
+    },
+    {
+        "chemical_name":   "Trichoderma viride (2×10⁶ CFU/g)",
+        "chemical_tamil":  "ட்ரைக்கோடர்மா",
+        "type":            "bio",
+        "dosage_ml_per_L": 5.0,
+        "max_conc_pct":    1.0,
+        "pre_harvest_days": 1,
+        "source":          "fallback_bio",
+        "efficacy_score":  0.65,
+    },
+    {
+        "chemical_name":   "Beauveria bassiana (10⁸ spores/ml)",
+        "chemical_tamil":  "பியூவேரியா",
+        "type":            "bio",
+        "dosage_ml_per_L": 4.0,
+        "max_conc_pct":    1.5,
+        "pre_harvest_days": 1,
+        "source":          "fallback_bio",
+        "efficacy_score":  0.67,
+    },
+]
 
 
 class ChemicalRecommendationEngine:
