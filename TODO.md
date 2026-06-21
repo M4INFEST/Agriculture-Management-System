@@ -1,25 +1,18 @@
-# FieldOS Backend Fixes - Step Tracker
-# Plan Approved ✅ | Executing Step 2.1 → 2.3
+# FIELD OS Frontend FontAwesome Local Update
+## Approved Plan Steps (v1.0)
 
-## 📋 IMPLEMENTATION BREAKDOWN
+**✅ Step 1: Update frontend/index copy.html** (Primary real file)
+- Replace CDN FontAwesome link with local self-hosted version matching index.html
+- File already uses CDN, index.html uses local `./assets/fontawesome/css/all.min.css`
 
-### ✅ 2.0 Create this TODO.md tracker
+**⏳ Step 2: Test & Verify**
+- Run `python -m http.server` in frontend/ directory
+- Confirm FontAwesome icons load from local assets (no 404s)
+- No console errors for CDN blocking
 
-### ⏳ 2.1 Apply parallel fixes to backend/main 2.py
-   - [ ] 2.1a: logger → log (2 refs)
-   - [ ] 2.1b: _Lock() → ThreadLock() (3+ refs)  
-   - [ ] 2.1c: Add _get_system_state() stub
-   - [ ] 2.1d: Remove duplicate imports
-   - [ ] 2.1e: Fix f-string spacing
+**Status:** Ready for Step 1 execution
+**Completed:** 0/2 steps
+**Priority:** High (privacy/offline)
 
-### ⏳ 2.2 Verify fixes complete (no content loss)
-   - [ ] File lints clean
-   - [ ] No exact-match failures
-
-### ⏳ 2.3 Test startup
-   - [ ] `python backend/main 2.py`
-   - [ ] No NameError/ImportError  
-   - [ ] Flask starts on port 5000
-
-## 🚀 NEXT: Step 3 (Test endpoints)
+**Note:** Only editing real files (index copy.html). Backup used only if errors occur.
 

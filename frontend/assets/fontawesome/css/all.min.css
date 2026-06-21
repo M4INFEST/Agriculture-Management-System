@@ -1,0 +1,66 @@
+/* FontAwesome 6.4.0 - Self-hosted
+   Download the actual fonts from: https://use.fontawesome.com/releases/v6.4.0/fontawesome-free-6.4.0-web.zip
+   Extract and place webfonts/ folder alongside this file
+*/
+
+@font-face {
+  font-family: 'Font Awesome 6 Solid';
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url('../webfonts/fa-solid-900.eot');
+  src: url('../webfonts/fa-solid-900.eot?#iefix') format('embedded-opentype'),
+       url('../webfonts/fa-solid-900.woff2') format('woff2'),
+       url('../webfonts/fa-solid-900.woff') format('woff'),
+       url('../webfonts/fa-solid-900.ttf') format('truetype'),
+       url('../webfonts/fa-solid-900.svg#fontawesome') format('svg');
+}
+
+@font-face {
+  font-family: 'Font Awesome 6 Regular';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../webfonts/fa-regular-400.eot');
+  src: url('../webfonts/fa-regular-400.eot?#iefix') format('embedded-opentype'),
+       url('../webfonts/fa-regular-400.woff2') format('woff2'),
+       url('../webfonts/fa-regular-400.woff') format('woff'),
+       url('../webfonts/fa-regular-400.ttf') format('truetype'),
+       url('../webfonts/fa-regular-400.svg#fontawesome') format('svg');
+}
+
+@font-face {
+  font-family: 'Font Awesome 6 Brands';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../webfonts/fa-brands-400.eot');
+  src: url('../webfonts/fa-brands-400.eot?#iefix') format('embedded-opentype'),
+       url('../webfonts/fa-brands-400.woff2') format('woff2'),
+       url('../webfonts/fa-brands-400.woff') format('woff'),
+       url('../webfonts/fa-brands-400.ttf') format('truetype'),
+       url('../webfonts/fa-brands-400.svg#fontawesome') format('svg');
+}
+
+.fa, .fas, .far, .fal, .fab {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  display: var(--fa-display, inline-block);
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  line-height: 1;
+}
+
+.fa::before, .fas::before, .far::before, .fal::before, .fab::before {
+  font-family: var(--fa-style-family, "Font Awesome 6 Solid");
+  font-weight: var(--fa-style, 900);
+}
+
+.fas { font-weight: 900; }
+.far { font-family: "Font Awesome 6 Regular"; font-weight: 400; }
+.fal { font-family: "Font Awesome 6 Light"; font-weight: 300; }
+.fab { font-family: "Font Awesome 6 Brands"; font-weight: 400; }
+
+/* Icon content classes would go here - they're defined in full FontAwesome CSS */
+/* This is a minimal shim; download full version for complete icon library */

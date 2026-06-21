@@ -62,7 +62,67 @@
       "block_index": 2,
       "timestamp_added": "2026-03-21T15:20:48.850756",
       "hash": "7618e5b2c9be4592d48c8fb1c18014d7bf5e3e40a6db367dadf023114d7a1362"
+    },
+    {
+      "event_id": "2eab8748-263c-42af-94cc-1d43ea4820a8",
+      "event_type": "EMERGENCY_STOP",
+      "timestamp": "2026-06-16T16:41:08.922879",
+      "farmer_id": "system",
+      "device_id": "DESKTOP-L6METBB",
+      "location": {
+        "latitude": 11.007860367278308,
+        "longitude": 76.94936991550902,
+        "altitude": 0.0,
+        "accuracy": 5.0,
+        "timestamp": "2026-06-16 16:41:08.922879"
+      },
+      "details": {
+        "reason": "manual",
+        "is_emergency": true
+      },
+      "digital_signature": "88b6fa91a20ef8bac00a507ca5242474e5dccb741184279939abee1769a65ec0e93bcf75fbbca51389da8415607944ae91d0b409c06dc72b300cb5bc16a03f06",
+      "block_index": 3,
+      "timestamp_added": "2026-06-16T16:41:08.922879",
+      "hash": "412394fed10244a41b17220cdfe491a043c77a31120af6f1d539be31675e4707"
+    },
+    {
+      "event_id": "9f32e7fa-30b4-4dd9-84eb-a861d16c36de",
+      "event_type": "EMERGENCY_STOP",
+      "timestamp": "2026-06-16T16:41:08.996030",
+      "farmer_id": "system",
+      "device_id": "DESKTOP-L6METBB",
+      "location": null,
+      "details": {
+        "reason": "manual",
+        "status": "EMERGENCY_STOP",
+        "sim": true
+      },
+      "digital_signature": "310cd929312922003466404eec56c6b4d4da908900204c72c9e5f063da6dcc053dc596f05ac5506ea392417455794c7c27e7f11c9a35289f1c84cbb6c4fbfd07",
+      "block_index": 4,
+      "timestamp_added": "2026-06-16T16:41:08.996030",
+      "hash": "f220faaf4fbdb86d1ff1f7224bad4f56b6a7361eb710f34db0352ec8e831611f"
+    },
+    {
+      "event_id": "39f00203-2913-4cdc-9f4a-a211f57f60c0",
+      "event_type": "EMERGENCY_RESET",
+      "timestamp": "2026-06-16T16:41:24.048495",
+      "farmer_id": "system",
+      "device_id": "DESKTOP-L6METBB",
+      "location": {
+        "latitude": 11.018685106767782,
+        "longitude": 76.9591797767802,
+        "altitude": 0.0,
+        "accuracy": 5.0,
+        "timestamp": "2026-06-16 16:41:24.048495"
+      },
+      "details": {
+        "is_emergency": false
+      },
+      "digital_signature": "5fe972de76a8d8b4451fd294a1cf0eed7f2881b401f480b7fe3aadaff0a0f0bdc5af7074c6088a09124bbabc70b5c05d357de29a07fff90ebd5a63fd2cdc880a",
+      "block_index": 5,
+      "timestamp_added": "2026-06-16T16:41:24.048495",
+      "hash": "9f1a0b3a35fd389f51376dcaa89599de3e33bc2ed45c970ed2da6c033da6f6b0"
     }
   ],
-  "block_count": 3
+  "block_count": 6
 }

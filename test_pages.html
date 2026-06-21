@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Page Debug Test</title>
+    <style>
+        .page { display: none; }
+        .page.active { display: block; background: green; color: white; padding: 20px; }
+        .btn { padding: 10px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <button class="btn" onclick="showPage('dashboard')">Dashboard</button>
+    <button class="btn" onclick="showPage('scan')">Scan</button>
+    <button class="btn" onclick="testNav()">Test Navigate</button>
+    <div id="debug" style="background: yellow; padding: 10px; margin: 10px 0;"></div>
+    
+    <div class="page active" id="dashboard-page">
+        <h1>Dashboard Page</h1>
+        <p>This is the dashboard content</p>
+    </div>
+    <div class="page" id="scan-page">
+        <h1>Scan Page</h1>
+        <p>This is the scan content</p>
+    </div>
+
+    <script>
+        function showPage(name) {
+            document.querySelectorAll('.page').forEach(p => {
+                p.classList.remove('active');
+                p.style.display = 'none';
+            });
+            const target = document.getElementById(name + '-page');
+            if (target) {
+                target.style.display = 'block';
+                requestAnimationFrame(() => {
+                    target.classList.add('active');
+                    logDebug(`Showed ${name}-page`);
+                });
+            } else {
+                logDebug(`ERROR: ${name}-page not found!`);
+            }
+        }
+
+        function testNav() {
+            const pages = document.querySelectorAll('.page');
+            let debug = `Found ${pages.length} pages: `;
+            pages.forEach(p => {
+                debug += `\n- ${p.id}: class="${p.className}", display="${p.style.display}", computed display="${window.getComputedStyle(p).display}"`;
+            });
+            logDebug(debug);
+        }
+
+        function logDebug(msg) {
+            document.getElementById('debug').innerText = msg;
+            console.log(msg);
+        }
+
+        window.onload = () => {
+            logDebug('Page loaded. Testing navigation...');
+            showPage('dashboard');
+        };
+    </script>
+</body>
+</html>
