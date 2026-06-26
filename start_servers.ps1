@@ -99,10 +99,10 @@ if (!$mainReady) {
 # 6. Launch Web Interface
 Write-Host "`n[4/4] Launching Web Interface..." -ForegroundColor Cyan
 $IndexHtmlPath = "$PSScriptRoot\frontend\index.html"
-$FileUrl = "file:///" + $IndexHtmlPath.Replace("\", "/")
+$WebUrl = "http://127.0.0.1:$MainPort"
 if (Test-Path $IndexHtmlPath) {
-    Start-Process $IndexHtmlPath
-    Write-Host "[OK] Opened in default browser!" -ForegroundColor Green
+    Start-Process $WebUrl
+    Write-Host "[OK] Opened Field OS at $WebUrl" -ForegroundColor Green
 } else {
     Write-Host "[WARN] frontend/index.html not found at $IndexHtmlPath" -ForegroundColor Yellow
 }
@@ -111,7 +111,7 @@ Write-Host "`n==================================================" -ForegroundCol
 Write-Host "               *** SYSTEM ONLINE ***              " -ForegroundColor Green
 Write-Host "==================================================" -ForegroundColor Green
 Write-Host "CLICK LINK TO OPEN WEB UI DIRECTLY (Ctrl+Click):" -ForegroundColor Cyan
-Write-Host "$FileUrl" -ForegroundColor Green
+Write-Host "$WebUrl" -ForegroundColor Green
 Write-Host "--------------------------------------------------" -ForegroundColor DarkGreen
 Write-Host "API Health: http://localhost:$MainPort/health" -ForegroundColor Gray
 Write-Host "AI Health:  http://localhost:$AiPort/health" -ForegroundColor Gray

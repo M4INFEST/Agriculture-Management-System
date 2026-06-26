@@ -2274,6 +2274,34 @@ class TamperProofAuditLogger:
             "status":            status,
         }
 
+
+    def read_entries(self, limit: int = 1000) -> List[AuditTrailEntry]:
+        """Read recent audit trail entries. Used by AuditChainVerifier."""
+        all_events: List[AuditTrailEntry] = []
+
+        def _collect(chain_dict: Dict):
+            for block in chain_dict.get("blocks", []):
+                try:
+                    all_events.append(self._block_to_entry(block))
+                except Exception:
+                    pass
+
+        _collect(self.chain)
+        for af in (list(self.archived_dir.glob("*.json"))
+                   + list(self.archived_dir.glob("*.json.gz"))):
+            try:
+                if af.suffix == ".gz":
+                    with gzip.open(af, "rt", encoding="utf-8") as f:
+                        _collect(json.load(f))
+                else:
+                    with open(af, "r") as f:
+                        _collect(json.load(f))
+            except Exception:
+                pass
+
+        all_events.sort(key=lambda e: e.timestamp, reverse=True)
+        return all_events[:limit]
+
     def export_for_compliance(self, output_path: Path,
                                start_date: Optional[datetime] = None,
                                end_date:   Optional[datetime] = None) -> bool:
@@ -3096,6 +3124,48 @@ class FieldDatabase:
         );
         CREATE INDEX IF NOT EXISTS idx_audit_ts ON audit_trail(timestamp);
 
+        -- ── Field map ─────────────────────────────────────────────────
+        CREATE TABLE IF NOT EXISTS fields (
+            id            TEXT PRIMARY KEY,
+            user_id       TEXT,
+            field_code    TEXT NOT NULL,
+            field_name    TEXT NOT NULL,
+            crop_type     TEXT,
+            area_acres    REAL DEFAULT 0,
+            risk_level    TEXT NOT NULL DEFAULT 'low',
+            lat           REAL,
+            lon           REAL,
+            grid_row      INTEGER,
+            grid_col      INTEGER,
+            last_scan_at  TEXT,
+            created_at    TEXT DEFAULT (datetime('now'))
+        );
+        CREATE INDEX IF NOT EXISTS idx_fields_user ON fields(user_id);
+
+        -- ── User preferences (settings) ───────────────────────────────
+        CREATE TABLE IF NOT EXISTS user_preferences (
+            user_id       TEXT PRIMARY KEY,
+            language      TEXT DEFAULT 'en',
+            units         TEXT DEFAULT 'metric',
+            theme         TEXT DEFAULT 'dark',
+            notifications INTEGER DEFAULT 1,
+            email         TEXT,
+            full_name     TEXT,
+            updated_at    TEXT DEFAULT (datetime('now'))
+        );
+
+        -- ── Generated reports metadata ────────────────────────────────
+        CREATE TABLE IF NOT EXISTS generated_reports (
+            id            TEXT PRIMARY KEY,
+            user_id       TEXT NOT NULL,
+            report_name   TEXT NOT NULL,
+            report_type   TEXT NOT NULL,
+            file_path     TEXT,
+            file_size_kb  REAL DEFAULT 0,
+            created_at    TEXT DEFAULT (datetime('now'))
+        );
+        CREATE INDEX IF NOT EXISTS idx_reports_user ON generated_reports(user_id);
+
         """
         with self._db() as conn:
             conn.executescript(schema)
@@ -3275,8 +3345,8 @@ class FieldDatabase:
 
     def save_scan_result(self, user_id, data):
         """
-        Dual-write: SQLite always runs first (source of truth).
-        Supabase is best-effort — failure is logged logic for Cloud sync.
+        Dual-write: SQLite (disease_scans) first, then Supabase best-effort.
+        C4 Fix: writes to disease_scans (canonical table) so history is unified.
         """
         scan_id = str(uuid.uuid4())
         now     = datetime.now().isoformat()
@@ -3284,12 +3354,13 @@ class FieldDatabase:
         # ── PRIMARY: SQLite ──────────────────────────────────────────────────────
         try:
             with self._db() as conn:
+                # Write to disease_scans — the canonical table read by get_user_scans
                 conn.execute("""
-                    INSERT INTO scans
+                    INSERT INTO disease_scans
                         (id, user_id, field_name, location, area_acres, crop_type,
-                         disease_name, severity, confidence, all_diseases, model_info,
+                         disease_name, severity, confidence, all_diseases,
                          preliminary_assessment_id, scanned_at)
-                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
+                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
                 """, (
                     scan_id, user_id,
                     data.get('field_name', ''),
@@ -3300,11 +3371,10 @@ class FieldDatabase:
                     data.get('severity', 'Low'),
                     data.get('confidence', 0),
                     json.dumps(data.get('all_diseases', []), ensure_ascii=False),
-                    json.dumps(data.get('model_info', {}), ensure_ascii=False),
                     data.get('preliminary_assessment_id'),
                     now
                 ))
-            log.info(f"[DB] Scan {scan_id} saved locally")
+            log.info(f"[DB] Scan {scan_id} saved to disease_scans")
         except Exception as e:
             log.error(f"[DB] Local save failed: {e}")
             raise RuntimeError(f"Database error: {e}")
@@ -3444,14 +3514,38 @@ class FieldDatabase:
 
                 eff = round((total_jobs / max(total_scans, 1)) * 100)
 
+                high_risk = conn.execute(
+                    """SELECT COUNT(*) FROM disease_scans
+                       WHERE user_id=? AND LOWER(severity) IN ('high','critical')""",
+                    (user_id,)
+                ).fetchone()[0]
+
+                field_count = 0
+                try:
+                    field_count = conn.execute(
+                        "SELECT COUNT(*) FROM fields WHERE user_id IS NULL OR user_id=?",
+                        (user_id,)
+                    ).fetchone()[0]
+                except Exception:
+                    field_count = total_scans
+
+                pesticide_saved = round(total_area * 0.12, 1)
+                est_savings = round(pesticide_saved * 180, 0)
+
             return {
+                "status":  "success",
                 "success": True,
                 "data": {
                     "total_scans":      total_scans,
                     "total_jobs":       total_jobs,
                     "total_area":       round(total_area, 2),
                     "most_common_pest": most_common,
-                    "efficiency":       eff
+                    "efficiency":       eff,
+                    "avg_efficiency":   f"{eff}%",
+                    "pesticide_saved":  f"{pesticide_saved}L",
+                    "total_fields":     field_count or total_scans,
+                    "fields_at_risk":   high_risk,
+                    "est_savings":      f"₹{est_savings/1000:.1f}K" if est_savings >= 1000 else f"₹{est_savings:.0f}",
                 }
             }
         except Exception as exc:
@@ -7205,7 +7299,7 @@ class FieldOSFlaskServer:
 
     def __init__(self, field_os: FieldOSApplication):
         self.field_os   = field_os
-        self.app        = Flask(__name__)
+        self.app        = Flask(__name__, static_folder='../frontend', static_url_path='')
         # Configure CORS for frontend at http://127.0.0.1:5501
         CORS(self.app, 
              resources={r"/api/*": {
@@ -7218,7 +7312,18 @@ class FieldOSFlaskServer:
 
         self.app.config["MAX_CONTENT_LENGTH"] = 100 * 1024 * 1024  # 100 MB
         self.app.config["JSON_SORT_KEYS"]     = False
-        self.app.config["SECRET_KEY"]         = _secrets.token_hex(32)
+        flask_secret = os.environ.get("FLASK_SECRET_KEY")
+        if not flask_secret:
+            flask_secret = _secrets.token_hex(32)
+            try:
+                env_path = os.path.join(os.path.dirname(__file__), "..", ".env")
+                if os.path.exists(env_path):
+                    with open(env_path, "a", encoding="utf-8") as ef:
+                        ef.write(f"\nFLASK_SECRET_KEY={flask_secret}\n")
+                os.environ["FLASK_SECRET_KEY"] = flask_secret
+            except Exception as ke:
+                self.field_os.logger.warning(f"[STARTUP] Could not write FLASK_SECRET_KEY: {ke}")
+        self.app.config["SECRET_KEY"] = flask_secret
 
         self._rate_limiter = _BoundedRateLimiter(max_rps=60)
 
@@ -7279,7 +7384,7 @@ class FieldOSFlaskServer:
 
             # 3. Auth Middleware (Task 1B)
             PUBLIC_ROUTES = ['/api/login', '/api/register', '/api/signup', '/api/health', '/static', '/health',
-                             '/api/pipeline', '/api/feedback']  # AI routes — open, user_id captured from body
+                             '/api/pipeline', '/api/feedback', '/api/config']  # AI routes — open, user_id captured from body
             if not any(request.path.startswith(r) for r in PUBLIC_ROUTES) and request.path != "/":
                 token = request.headers.get('X-Session-Token') or request.headers.get('x-session-token')
                 user_id = self.validate_session(token)
@@ -7310,13 +7415,7 @@ class FieldOSFlaskServer:
             if hasattr(request, "start_time"):
                 ms = round((time.time() - request.start_time) * 1000, 2)
                 response.headers["X-Request-Duration"] = f"{ms}ms"
-            # CORS
-            response.headers["Access-Control-Allow-Origin"]  = "*"
-            response.headers["Access-Control-Allow-Methods"] = \
-                "GET, POST, PUT, DELETE, OPTIONS"
-            response.headers["Access-Control-Allow-Headers"] = \
-                "Content-Type, Authorization, X-Requested-With, Accept, apikey, X-Session-Token, x-session-token"
-            # Security
+            # Security (Wildcard CORS override removed — Flask-CORS handles this)
             response.headers["X-Content-Type-Options"] = "nosniff"
             response.headers["X-Frame-Options"]        = "DENY"
             return response
@@ -7363,7 +7462,15 @@ class FieldOSFlaskServer:
 
         @self.app.route("/")
         def home():
-            return self._serve_home_page()
+            from flask import send_from_directory
+            return send_from_directory('../frontend', 'index.html')
+
+        @self.app.route("/api/config", methods=["GET"])
+        def api_config():
+            return jsonify({
+                "supabase_url": os.environ.get("SUPABASE_URL", ""),
+                "supabase_anon_key": os.environ.get("SUPABASE_ANON_KEY", ""),
+            }), 200
 
         @self.app.route("/health")
         @self.app.route("/api/health")
@@ -7575,10 +7682,21 @@ class FieldOSFlaskServer:
             if request.method == "OPTIONS":
                 return jsonify({"status": "ok"}), 200
             result = self.field_os.database.get_user_stats(user_id)
+            if result.get("success"):
+                result["status"] = "success"
             return (
                 jsonify(result),
-                200 if result["success"] else 500,
+                200 if result.get("success") else 500,
             )
+
+        # ── Scan / pest (image inference) ─────────────────────────────────
+
+        @self.app.route("/api/scan/pest", methods=["POST", "OPTIONS"])
+        @self._session_required
+        def scan_pest():
+            if request.method == "OPTIONS":
+                return jsonify({"status": "ok"}), 200
+            return self._scan_for_pests()
 
         # ── Scan / disease ────────────────────────────────────────────────
 
@@ -7803,6 +7921,48 @@ class FieldOSFlaskServer:
                     "advice": "AI unavailable — try again later",
                 }), 200
 
+
+        # ── Farmer Feedback (C1 Fix) ──────────────────────────────────────────
+
+        @self.app.route("/api/feedback", methods=["POST", "OPTIONS"])
+        def api_feedback():
+            if request.method == "OPTIONS":
+                return jsonify({"status": "ok"}), 200
+            data = request.get_json(silent=True) or {}
+            if not data.get("user_id"):
+                return jsonify({
+                    "status": "error", "message": "user_id required"
+                }), 400
+
+            # Save to local SQLite ai_feedback table
+            result = self.field_os.database.save_ai_feedback(data)
+
+            # Best-effort store in feedback_loop module (triggers auto-retraining)
+            try:
+                if feedback_stats is not None:
+                    from feedback_loop import create_feedback, store_feedback  # type: ignore
+                    fb_obj = create_feedback(
+                        user_id=data.get("user_id", "anonymous"),
+                        prediction_id=data.get("prediction_id", ""),
+                        pesticide_used=data.get("pesticide_used", ""),
+                        effectiveness_score=float(data.get("effectiveness_score", 0.0)),
+                        farmer_rating=int(data.get("farmer_rating", 3)),
+                        roi_actual=float(data.get("roi_actual", 0.0)),
+                        yield_before=float(data.get("yield_before", 0.0)),
+                        yield_after=float(data.get("yield_after", 0.0)),
+                        comments=data.get("comments", ""),
+                    )
+                    store_feedback(fb_obj)
+            except Exception as fb_exc:
+                self.field_os.logger.warning(
+                    "feedback_loop store failed (non-critical): %s", fb_exc
+                )
+
+            return (
+                jsonify(result),
+                201 if result.get("success") else 500,
+            )
+
         # ── Spray workflow ────────────────────────────────────────────────
 
         @self.app.route("/api/spray/prepare", methods=["POST"])
@@ -7901,6 +8061,182 @@ class FieldOSFlaskServer:
                 "test_results": result,
                 "timestamp":    datetime.now().isoformat(),
             })
+
+        # ── Field map ─────────────────────────────────────────────────────
+
+        @self.app.route("/api/fields", methods=["GET", "OPTIONS"])
+        @self._session_required
+        def api_fields():
+            if request.method == "OPTIONS":
+                return jsonify({"status": "ok"}), 200
+            try:
+                with self.field_os.database._db() as conn:
+                    rows = conn.execute(
+                        """SELECT id, field_code, field_name, crop_type, area_acres,
+                                  risk_level, grid_row, grid_col, last_scan_at
+                           FROM fields
+                           ORDER BY field_code"""
+                    ).fetchall()
+                fields = [dict(r) for r in rows]
+                summary = {"high": 0, "medium": 0, "low": 0, "total_area": 0}
+                for f in fields:
+                    rl = (f.get("risk_level") or "low").lower()
+                    if rl in summary:
+                        summary[rl] += 1
+                    summary["total_area"] += float(f.get("area_acres") or 0)
+                return jsonify({
+                    "status": "success",
+                    "data":   fields,
+                    "summary": summary,
+                    "count":  len(fields),
+                }), 200
+            except Exception as exc:
+                return jsonify({"status": "error", "message": str(exc)}), 500
+
+        # ── Activity feed ─────────────────────────────────────────────────
+
+        @self.app.route("/api/activity", methods=["GET", "OPTIONS"])
+        @self._session_required
+        def api_activity():
+            if request.method == "OPTIONS":
+                return jsonify({"status": "ok"}), 200
+            user_id = request.args.get("user_id", "")
+            limit   = min(int(request.args.get("limit", 20)), 50)
+            events  = []
+            try:
+                with self.field_os.database._db() as conn:
+                    scans = conn.execute(
+                        """SELECT disease_name, field_name, severity, scanned_at
+                           FROM disease_scans WHERE user_id=?
+                           ORDER BY scanned_at DESC LIMIT ?""",
+                        (user_id, limit)
+                    ).fetchall()
+                for s in scans:
+                    events.append({
+                        "type":    "scan",
+                        "message": f"Scan completed — {s['field_name'] or 'Field'}: {s['disease_name']}",
+                        "risk":    s["severity"],
+                        "time":    s["scanned_at"],
+                    })
+                return jsonify({"status": "success", "data": events}), 200
+            except Exception as exc:
+                return jsonify({"status": "error", "message": str(exc)}), 500
+
+        # ── Products / inventory ──────────────────────────────────────────
+
+        @self.app.route("/api/products", methods=["GET", "OPTIONS"])
+        def api_products():
+            if request.method == "OPTIONS":
+                return jsonify({"status": "ok"}), 200
+            products = [
+                {"id": "tricyclazole", "name": "Tricyclazole 75% WP", "price": 420, "unit": "500g"},
+                {"id": "imidacloprid", "name": "Imidacloprid 17.8% SL", "price": 380, "unit": "250ml"},
+                {"id": "neem_oil", "name": "Neem Oil Organic", "price": 290, "unit": "1L"},
+                {"id": "chlorpyrifos", "name": "Chlorpyrifos 20% EC", "price": 510, "unit": "500ml"},
+            ]
+            try:
+                with self.field_os.database._db() as conn:
+                    inv = conn.execute(
+                        "SELECT chemical_name, unit_price, quantity_liters FROM chemical_inventory LIMIT 10"
+                    ).fetchall()
+                if inv:
+                    products = [{
+                        "id": r["chemical_name"].lower().replace(" ", "_"),
+                        "name": r["chemical_name"],
+                        "price": r["unit_price"] or 400,
+                        "unit": f"{r['quantity_liters'] or 1}L",
+                    } for r in inv]
+            except Exception:
+                pass
+            return jsonify({"status": "success", "data": products}), 200
+
+        # ── Reports list ──────────────────────────────────────────────────
+
+        @self.app.route("/api/reports", methods=["GET", "OPTIONS"])
+        @self._session_required
+        def api_reports_list():
+            if request.method == "OPTIONS":
+                return jsonify({"status": "ok"}), 200
+            uid = request.args.get("user_id", "")
+            try:
+                with self.field_os.database._db() as conn:
+                    bills = conn.execute(
+                        """SELECT id, job_number AS name, 'billing' AS type,
+                                  created_at AS date, total_cost, status
+                           FROM billing_reports WHERE user_id=?
+                           ORDER BY created_at DESC LIMIT 50""",
+                        (uid,)
+                    ).fetchall()
+                    gen = []
+                    try:
+                        gen = conn.execute(
+                            """SELECT id, report_name AS name, report_type AS type,
+                                      created_at AS date, file_size_kb
+                               FROM generated_reports WHERE user_id=?
+                               ORDER BY created_at DESC LIMIT 50""",
+                            (uid,)
+                        ).fetchall()
+                    except Exception:
+                        pass
+                reports = [dict(r) for r in bills] + [dict(r) for r in gen]
+                return jsonify({"status": "success", "data": reports}), 200
+            except Exception as exc:
+                return jsonify({"status": "error", "message": str(exc)}), 500
+
+        # ── User settings ─────────────────────────────────────────────────
+
+        @self.app.route("/api/settings/<user_id>", methods=["GET", "POST", "OPTIONS"])
+        @self._session_required
+        def api_settings(user_id):
+            if request.method == "OPTIONS":
+                return jsonify({"status": "ok"}), 200
+            try:
+                if request.method == "GET":
+                    with self.field_os.database._db() as conn:
+                        row = conn.execute(
+                            "SELECT * FROM user_preferences WHERE user_id=?",
+                            (user_id,)
+                        ).fetchone()
+                        user = conn.execute(
+                            "SELECT full_name, username, mobile, user_type FROM users WHERE id=?",
+                            (user_id,)
+                        ).fetchone()
+                    prefs = dict(row) if row else {
+                        "language": "en", "units": "metric", "theme": "dark",
+                        "notifications": 1,
+                    }
+                    if user:
+                        prefs.update({
+                            "full_name": user["full_name"],
+                            "email":     f"{user['username']}@fieldos.local",
+                        })
+                    return jsonify({"status": "success", "data": prefs}), 200
+
+                data = request.get_json(silent=True) or {}
+                with self.field_os.database._db() as conn:
+                    conn.execute(
+                        """INSERT INTO user_preferences
+                           (user_id, language, units, theme, notifications, email, full_name, updated_at)
+                           VALUES (?,?,?,?,?,?,?,?)
+                           ON CONFLICT(user_id) DO UPDATE SET
+                             language=excluded.language, units=excluded.units,
+                             theme=excluded.theme, notifications=excluded.notifications,
+                             email=excluded.email, full_name=excluded.full_name,
+                             updated_at=excluded.updated_at""",
+                        (
+                            user_id,
+                            data.get("language", "en"),
+                            data.get("units", "metric"),
+                            data.get("theme", "dark"),
+                            int(data.get("notifications", 1)),
+                            data.get("email", ""),
+                            data.get("full_name", ""),
+                            datetime.now().isoformat(),
+                        )
+                    )
+                return jsonify({"status": "success", "message": "Settings saved"}), 200
+            except Exception as exc:
+                return jsonify({"status": "error", "message": str(exc)}), 500
 
     # VERIFY: curl http://localhost:5000/api/spray/prepare returns JSON,
     #         not 404. curl http://localhost:5000/api/emergency/stop
@@ -8041,8 +8377,14 @@ class FieldOSFlaskServer:
             "Server starting on http://%s:%d",
             "localhost" if host == "0.0.0.0" else host, port)
         try:
-            self.app.run(host=host, port=port, debug=debug,
-                         use_reloader=False, threaded=True)
+            import platform
+            if platform.system() == "Windows" and not debug:
+                self.field_os.logger.info("Serving via Waitress...")
+                from waitress import serve
+                serve(self.app, host=host, port=port, threads=8)
+            else:
+                self.app.run(host=host, port=port, debug=debug,
+                             use_reloader=False, threaded=True)
         except KeyboardInterrupt:
             self.field_os.logger.info("Interrupted by user")
             self.field_os.shutdown()
