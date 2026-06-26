@@ -7,10 +7,10 @@
     <title>FIELD OS ∞ | Complete Agricultural Intelligence System</title>
     <!-- Self-hosted FontAwesome 6.4.0 (eliminates CDN tracking prevention block) -->
     <link rel="stylesheet" href="./assets/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="./assets/fieldos-theme.css">
+    <link rel="stylesheet" href="./assets/fieldos-pages.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" crossorigin="anonymous"></script>
     <style>
         /* PASTE YOUR FULL CSS HERE */
@@ -21,73 +21,46 @@
     ============================================================ */
 
         :root {
-            /* ── New: Dark Luxury Harvest Core Palette ── */
-            --luxury-bg-deep: #0a1110;
-            /* Deepest forest shadow */
-            --luxury-bg-mid: #13231c;
-            /* Rich canopy green */
-            --luxury-gold: #D4AF37;
-            /* Metallic Harvest Gold */
-            --luxury-gold-dim: #997a2c;
-            /* Antique brass for borders */
-            --luxury-cream: #F5F0E6;
-            /* Parchment / old paper */
-
-            /* ── App Shell (Updated with Estate colors) ── */
-            --app-bg-from: #0a1110;
-            --app-bg-to: #13231c;
-            --app-accent: var(--luxury-gold);
-            --app-accent2: #2c4c3b;
-
-            --sidebar-bg: rgba(10, 17, 16, 0.85);
-            --card-bg: rgba(15, 30, 25, 0.65);
-            --card-border: rgba(212, 175, 55, 0.25);
-
-            --text-white: var(--luxury-cream);
-            --text-muted: rgba(245, 240, 230, 0.7);
-            --text-dim: rgba(245, 240, 230, 0.4);
-
-            /* ── Functional Status Colors (Forest‑Toned) ── */
-            --success: #2e7d5e;
-            /* Deep green success */
-            --warning: #d4a017;
-            /* Amber/Gold warning */
-            --danger: #a13d3d;
-            /* Muted burgundy red */
-            --info: #4f7a6b;
-            /* Sage green info */
-
-            /* ── Industrial Dark (Dry Run + Dispensing) — kept functional but color‑adjusted ── */
-            --d-bg: #080c0a;
-            --d-bg2: #0d1410;
-            --d-bg3: #111a14;
-            --d-surface: #162019;
-            --d-surface2: #1c2b1f;
-            --d-border: #1f3024;
-            --d-border2: #2a4030;
-            --d-green: #22c55e;
-            --d-green2: #16a34a;
-            --d-green-dim: #166534;
-            --d-green-glow: rgba(34, 197, 94, 0.15);
-            --d-amber: #f59e0b;
-            --d-amber-glow: rgba(245, 158, 11, 0.15);
-            --d-red: #ef4444;
-            --d-red-glow: rgba(239, 68, 68, 0.15);
-            --d-blue: #3b82f6;
-            --d-cyan: #06b6d4;
-            --d-text: #e2f0e8;
-            --d-text2: #8fb89a;
-            --d-text3: #4a6b52;
+            /* Canonical tokens live in ./assets/fieldos-theme.css */
+            /* Legacy aliases below kept for embedded styles */
+            --luxury-bg-deep: var(--fos-bg-primary, #0B0E11);
+            --luxury-gold: var(--fos-accent, #A3E635);
+            --luxury-cream: var(--fos-text-primary, #FFFFFF);
+            --app-accent: var(--fos-accent, #A3E635);
+            --sidebar-bg: var(--fos-bg-secondary, #12161A);
+            --card-bg: var(--fos-bg-card, #1A1F24);
+            --card-border: var(--fos-border, #2D3339);
+            --text-white: var(--fos-text-primary, #FFFFFF);
+            --text-muted: var(--fos-text-secondary, #9CA3AF);
+            --text-dim: var(--fos-text-dim, #6B7280);
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --info: #3B82F6;
+            --d-bg: var(--fos-bg-primary, #0B0E11);
+            --d-bg2: var(--fos-bg-secondary, #12161A);
+            --d-bg3: var(--fos-bg-card, #1A1F24);
+            --d-surface: var(--fos-bg-card, #1A1F24);
+            --d-surface2: #222830;
+            --d-border: var(--fos-border, #2D3339);
+            --d-border2: #3a4249;
+            --d-green: var(--fos-accent, #A3E635);
+            --d-green2: #84CC16;
+            --d-green-dim: #65a30d;
+            --d-green-glow: rgba(163, 230, 53, 0.15);
+            --d-amber: #F59E0B;
+            --d-red: #EF4444;
+            --d-blue: #3B82F6;
+            --d-cyan: #22d3ee;
+            --d-text: #FFFFFF;
+            --d-text2: #9CA3AF;
+            --d-text3: #6B7280;
             --d-mono: 'Space Mono', monospace;
-            --d-sans: 'Syne', sans-serif;
+            --d-sans: 'Inter', sans-serif;
             --d-radius: 6px;
             --d-radius2: 12px;
             --d-transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-
-            --dark: #0f172a;
-            --darker: #020617;
-            --light: #f8fafc;
-            --gray: #94a3b8;
+            --gray: #9CA3AF;
         }
 
         * {
@@ -3061,12 +3034,19 @@
                         <div class="nav-link" data-page="scan"><i class="fas fa-camera"></i> Scan & Detect</div>
                     </li>
                     <li class="nav-item">
+                        <div class="nav-link" data-page="fieldmap"><i class="fas fa-map"></i> Field Map</div>
+                    </li>
+                    <li class="nav-item">
                         <div class="nav-link" data-page="results"><i class="fas fa-chart-bar"></i> Quantification
                             Analysis</div>
                     </li>
                     <li class="nav-item">
                         <div class="nav-link" data-page="purchase"><i class="fas fa-shopping-cart"></i> Purchase
                             Recommendation</div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="nav-link" data-page="dispensing"><i class="fas fa-spray-can"></i> Dispensing Control
+                        </div>
                     </li>
                     <li class="nav-item">
                         <div class="nav-link" data-page="hardware"><i class="fas fa-microchip"></i> Hardware</div>
@@ -3079,15 +3059,51 @@
                         </div>
                     </li>
                     <li class="nav-item">
-                        <div class="nav-link" data-page="dispensing"><i class="fas fa-spray-can"></i> Dispensing Control
-                        </div>
+                        <div class="nav-link" data-page="reports"><i class="fas fa-chart-pie"></i> Reports & Insights</div>
                     </li>
                     <li class="nav-item">
-                        <div class="nav-link" data-page="billing"><i class="fas fa-file-invoice"></i> Billing & Report
-                        </div>
+                        <div class="nav-link" data-page="settings"><i class="fas fa-cog"></i> Billing & Settings</div>
                     </li>
                 </ul>
+
+                <div class="sim-toggle-row">
+                    <span>Simulation Mode</span>
+                    <button type="button" class="sim-toggle on" id="sidebarSimToggle" aria-label="Simulation mode"></button>
+                </div>
+                <div class="sidebar-health">
+                    <div class="sidebar-health-label">Field Health Overview</div>
+                    <div class="health-ring">
+                        <svg width="72" height="72" viewBox="0 0 72 72">
+                            <circle cx="36" cy="36" r="30" fill="none" stroke="var(--fos-border,#2D3339)" stroke-width="6"/>
+                            <circle cx="36" cy="36" r="30" fill="none" stroke="var(--fos-accent,#A3E635)" stroke-width="6"
+                                stroke-dasharray="188.5" stroke-dashoffset="41" id="healthRingArc"/>
+                        </svg>
+                        <span class="health-ring-value" id="healthRingValue">78%</span>
+                    </div>
+                </div>
             </div>
+
+            <!-- Content area with top header -->
+            <div class="content-area">
+                <header class="top-header">
+                    <div class="header-search">
+                        <i class="fas fa-search"></i>
+                        <input type="search" id="globalSearch" placeholder="Search fields, pests, scans..." autocomplete="off">
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" class="header-icon-btn" id="notifBtn" title="Notifications">
+                            <i class="fas fa-bell"></i>
+                            <span class="notif-dot"></span>
+                        </button>
+                        <div class="header-profile">
+                            <div class="header-avatar" id="headerAvatar">A</div>
+                            <div class="header-profile-info">
+                                <div class="header-profile-name" id="headerName">Anvar</div>
+                                <div class="header-profile-role" id="headerRole">Farm Operator</div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
 
             <!-- Main Content -->
             <div class="main-content">
@@ -3121,78 +3137,77 @@
                      Update this section when: changing dashboard layout
                 ============================================================ -->
                 <div class="page active" id="dashboard-page">
-                    <div class="page-header">
-                        <h1><i class="fas fa-home"></i> Dashboard</h1>
-                        <div class="page-nav">
-                            <button class="page-btn next" onclick="goToPage('scan')">Start New Scan <i
-                                    class="fas fa-arrow-right"></i></button>
-                        </div>
+                    <div class="dashboard-greeting">
+                        <h2><span class="tamil">வணக்கம்,</span> <span id="dashGreetingName">Anvar</span>! 👋</h2>
+                        <p class="sub">Today's Overview / இன்றைய சுருக்கம்</p>
                     </div>
+
+                    <div class="alert-banner" id="criticalAlert" style="display:none;">
+                        <div>
+                            <strong>CRITICAL ALERT</strong>
+                            <p id="criticalAlertText">Rice Blast detected in Field A-12 — immediate action recommended.</p>
+                        </div>
+                        <button class="page-btn next" onclick="goToPage('fieldmap')">View Field</button>
+                    </div>
+
                     <div class="grid-4">
                         <div class="card dashboard-metric">
-                            <div class="metric-icon"><i class="fas fa-camera"></i></div>
-                            <div class="metric-value-large" id="totalScans">0</div>
-                            <div class="metric-label">Total Scans</div>
-                            <div class="trend-up">↑ From database</div>
+                            <div class="metric-icon"><i class="fas fa-map-marked-alt"></i></div>
+                            <div class="metric-value-large" id="totalFields">0</div>
+                            <div class="metric-label">Total Fields</div>
+                            <div class="metric-trend-up" id="fieldsTrend">↑ Active parcels</div>
                         </div>
                         <div class="card dashboard-metric">
-                            <div class="metric-icon"><i class="fas fa-check-circle"></i></div>
-                            <div class="metric-value-large" id="totalJobs">0</div>
-                            <div class="metric-label">Completed Jobs</div>
-                            <div class="trend-up">↑ From database</div>
+                            <div class="metric-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                            <div class="metric-value-large" id="fieldsAtRisk">0</div>
+                            <div class="metric-label">Fields at Risk</div>
+                            <div class="metric-trend-down" id="riskTrend">Monitor closely</div>
                         </div>
                         <div class="card dashboard-metric">
                             <div class="metric-icon"><i class="fas fa-chart-line"></i></div>
                             <div class="metric-value-large" id="avgEfficiency">0%</div>
                             <div class="metric-label">Avg Efficiency</div>
-                            <div class="trend-up">↑ From database</div>
+                            <div class="metric-trend-up">↑ From database</div>
                         </div>
                         <div class="card dashboard-metric">
-                            <div class="metric-icon"><i class="fas fa-flask"></i></div>
-                            <div class="metric-value-large" id="pesticideSaved">0L</div>
-                            <div class="metric-label">Pesticide Saved</div>
-                            <div class="trend-up">↑ From database</div>
+                            <div class="metric-icon"><i class="fas fa-rupee-sign"></i></div>
+                            <div class="metric-value-large" id="estSavings">₹0</div>
+                            <div class="metric-label">Est. Savings</div>
+                            <div class="metric-trend-up" id="savingsTrend">↑ Chemical reduction</div>
                         </div>
                     </div>
-                    <div class="grid-2" style="margin-top:1.5rem;">
+
+                    <div class="action-card">
+                        <div class="action-card-img"><i class="fas fa-camera"></i></div>
+                        <div style="flex:1;">
+                            <h3 style="margin-bottom:0.35rem;">Next Scan Ready</h3>
+                            <p style="color:var(--fos-text-secondary,#9CA3AF);font-size:0.875rem;">Upload a photo or use your camera to detect pests instantly.</p>
+                        </div>
+                        <button class="page-btn next" onclick="goToPage('scan')"><i class="fas fa-upload"></i> Upload Photo</button>
+                        <button class="page-btn" onclick="goToPage('scan');setTimeout(startLiveCamera,400)"><i class="fas fa-camera"></i> Use Camera</button>
+                    </div>
+
+                    <div class="grid-dashboard">
                         <div class="card">
                             <h2>Recent Activity</h2>
                             <table class="table">
                                 <thead>
                                     <tr>
-                                        <th>Date</th>
-                                        <th>Field</th>
+                                        <th>ID</th>
+                                        <th>Field / Crop</th>
                                         <th>Pest</th>
-                                        <th>Status</th>
+                                        <th>Risk</th>
+                                        <th>Last Scan</th>
                                     </tr>
                                 </thead>
                                 <tbody id="dashboardHistory">
-                                    <tr>
-                                        <td colspan="4" style="text-align:center;">Loading from database...</td>
-                                    </tr>
+                                    <tr><td colspan="5" style="text-align:center;">Loading from database...</td></tr>
                                 </tbody>
                             </table>
                         </div>
-                        <div class="card">
-                            <h2>Quick Stats</h2>
-                            <div class="info-grid">
-                                <div class="info-item">
-                                    <div class="info-label">Most Common Pest</div>
-                                    <div class="info-value" id="mostCommonPest">-</div>
-                                </div>
-                                <div class="info-item">
-                                    <div class="info-label">Avg Severity</div>
-                                    <div class="info-value" id="avgSeverity">-</div>
-                                </div>
-                                <div class="info-item">
-                                    <div class="info-label">Most Used Pesticide</div>
-                                    <div class="info-value" id="mostUsedPesticide">-</div>
-                                </div>
-                                <div class="info-item">
-                                    <div class="info-label">Total Area Treated</div>
-                                    <div class="info-value" id="totalArea">0 acres</div>
-                                </div>
-                            </div>
+                        <div class="activity-feed">
+                            <h3><i class="fas fa-bolt"></i> Live Activity</h3>
+                            <div id="liveActivityFeed"><div class="activity-item"><i class="fas fa-circle-notch fa-spin"></i><div>Connecting...</div></div></div>
                         </div>
                     </div>
                 </div>
@@ -3278,6 +3293,31 @@
                             <div style="margin-top:1rem;"><button class="login-btn" id="analyzeBtn" disabled><i
                                         class="fas fa-microscope"></i> Analyze with AI</button></div>
                         </div>
+                    </div>
+                </div>
+
+                <!-- FIELD MAP PAGE -->
+                <div class="page" id="fieldmap-page">
+                    <div class="page-header">
+                        <h1><i class="fas fa-map"></i> Field Map</h1>
+                        <div class="page-nav">
+                            <button class="page-btn next" onclick="goToPage('scan')"><i class="fas fa-plus"></i> Add Field</button>
+                        </div>
+                    </div>
+                    <div class="map-tabs">
+                        <button class="filter-pill active" data-risk="all">All Fields</button>
+                        <button class="filter-pill" data-risk="high">High Risk</button>
+                        <button class="filter-pill" data-risk="medium">Medium Risk</button>
+                        <button class="filter-pill" data-risk="low">Low Risk</button>
+                    </div>
+                    <div class="field-map-wrap">
+                        <div class="field-map-grid" id="fieldMapGrid"></div>
+                    </div>
+                    <div class="map-legend">
+                        <div class="map-legend-item"><span class="map-legend-dot" style="background:var(--fos-risk-high,#EF4444)"></span> High Risk (<span id="mapHighCount">0</span>)</div>
+                        <div class="map-legend-item"><span class="map-legend-dot" style="background:var(--fos-risk-medium,#F59E0B)"></span> Medium (<span id="mapMedCount">0</span>)</div>
+                        <div class="map-legend-item"><span class="map-legend-dot" style="background:var(--fos-risk-low,#10B981)"></span> Low Risk (<span id="mapLowCount">0</span>)</div>
+                        <div class="map-legend-item"><strong>Total Area:</strong> <span id="mapTotalArea">0</span> acres</div>
                     </div>
                 </div>
 
@@ -3427,6 +3467,16 @@
                             </div>
                         </div>
                     </div>
+                    <div class="grid-4" style="margin-bottom:1.5rem;">
+                        <div class="card dashboard-metric"><div class="metric-value-large" id="qaArea">0</div><div class="metric-label">Area Scanned (ac)</div></div>
+                        <div class="card dashboard-metric"><div class="metric-value-large" id="qaInfest">0</div><div class="metric-label">Infestation Area</div></div>
+                        <div class="card dashboard-metric"><div class="metric-value-large" id="qaSeverity">0%</div><div class="metric-label">Damage Severity</div></div>
+                        <div class="card dashboard-metric"><div class="metric-value-large" id="qaTrend">↑</div><div class="metric-label">Trend</div></div>
+                    </div>
+                    <div class="grid-2" style="margin-bottom:1.5rem;">
+                        <div class="chart-box"><h3>Pest Distribution</h3><canvas id="pestDonutChart" height="180"></canvas></div>
+                        <div class="chart-box"><h3>Damage Severity Over Time</h3><canvas id="severityLineChart" height="180"></canvas></div>
+                    </div>
                     <div class="grid-2">
                         <div class="card">
                             <h2>Detected Diseases</h2>
@@ -3472,6 +3522,20 @@
                         </div>
                     </div>
                     <div class="grid-3" id="pesticideRecommendations"></div>
+                    <div class="grid-2" style="margin-top:1.5rem;">
+                        <div>
+                            <h2 style="margin-bottom:1rem;">Recommended Products</h2>
+                            <div class="product-carousel" id="productCarousel"></div>
+                        </div>
+                        <div class="cart-panel">
+                            <h2 style="margin-bottom:1rem;">Cart</h2>
+                            <div id="cartItems"><p style="color:var(--fos-text-secondary)">No items yet</p></div>
+                            <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--fos-border);">
+                                <strong>Total: <span id="cartTotal">₹0</span></strong>
+                            </div>
+                            <button class="login-btn" style="margin-top:1rem;width:100%;" onclick="showNotification('Checkout — simulation mode','info')">Proceed to Checkout</button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- ============================================================
@@ -3485,6 +3549,12 @@
                             <button class="page-btn prev" onclick="goToPage('dashboard')"><i
                                     class="fas fa-arrow-left"></i> Back</button>
                         </div>
+                    </div>
+                    <div class="device-type-grid">
+                        <div class="device-type-card"><i class="fas fa-helicopter"></i><div class="count" id="devDrones">2</div><div>Drones Active</div></div>
+                        <div class="device-type-card"><i class="fas fa-microchip"></i><div class="count" id="devSensors">4</div><div>Sensors</div></div>
+                        <div class="device-type-card"><i class="fas fa-cloud-sun"></i><div class="count" id="devWeather">1</div><div>Weather Stations</div></div>
+                        <div class="device-type-card"><i class="fas fa-spray-can"></i><div class="count" id="devSprayers">1</div><div>Sprayers</div></div>
                     </div>
                     <div class="hardware-grid" id="hardware-grid">
                         <!-- Battery Card -->
@@ -4089,7 +4159,7 @@
                         <div class="page-nav">
                             <button class="page-btn prev" onclick="goToPage('dryrun')"><i class="fas fa-arrow-left"></i>
                                 Back</button>
-                            <button class="page-btn next" onclick="goToPage('billing')">Next <i
+                            <button class="page-btn next" onclick="goToPage('settings')">Next <i
                                     class="fas fa-arrow-right"></i></button>
                         </div>
                     </div>
@@ -4438,39 +4508,116 @@
                      SECTION 20: BILLING & REPORT PAGE HTML
                      Update this section when: changing billing/report UI
                 ============================================================ -->
-                <div class="page" id="billing-page">
+                <div class="page" id="billing-page" style="display:none;"></div>
+
+                <!-- REPORTS & INSIGHTS PAGE -->
+                <div class="page" id="reports-page">
                     <div class="page-header">
-                        <h1><i class="fas fa-file-invoice"></i> Billing & Report</h1>
-                        <div class="page-nav"><button class="page-btn prev" onclick="goToPage('dispensing')"><i
-                                    class="fas fa-arrow-left"></i> Back</button></div>
+                        <h1><i class="fas fa-chart-pie"></i> Reports & Insights</h1>
                     </div>
-                    <div class="grid-2">
-                        <div class="card">
-                            <h2>Invoice</h2>
-                            <p style="color:white;margin:0.5rem 0;"><strong>Job #:</strong> <span
-                                    id="jobNumber">JOB-</span></p>
-                            <p style="color:white;margin:0.5rem 0;"><strong>Date:</strong> <span id="billDate"></span>
-                            </p>
-                            <p style="color:white;margin:0.5rem 0;"><strong>Operator:</strong> <span
-                                    id="billOperator">-</span></p>
-                            <p style="color:white;margin:0.5rem 0;"><strong>Field:</strong> <span
-                                    id="billField">-</span></p>
-                            <p style="color:white;margin:0.5rem 0;"><strong>Area:</strong> <span id="billArea">0</span>
-                                acres</p>
-                            <p style="color:white;margin:0.5rem 0;"><strong>Calibration Used:</strong> <span
-                                    id="billCalibration">-</span></p>
+                    <div class="grid-4" style="margin-bottom:1.5rem;">
+                        <div class="card dashboard-metric">
+                            <div class="metric-value-large" id="rptTotalScans">0</div>
+                            <div class="metric-label">Total Scans</div>
                         </div>
+                        <div class="card dashboard-metric">
+                            <div class="metric-value-large" id="rptArea">0</div>
+                            <div class="metric-label">Area Scanned (ac)</div>
+                        </div>
+                        <div class="card dashboard-metric">
+                            <div class="metric-value-large" id="rptPests">0</div>
+                            <div class="metric-label">Pests Detected</div>
+                        </div>
+                        <div class="card dashboard-metric">
+                            <div class="metric-value-large" id="rptSavings">₹0</div>
+                            <div class="metric-label">Est. Savings</div>
+                        </div>
+                    </div>
+                    <div class="chart-box" style="margin-bottom:1.5rem;">
+                        <h3>Performance Over Time</h3>
+                        <canvas id="reportsLineChart" height="120"></canvas>
+                    </div>
+                    <div class="card" style="margin-bottom:1.5rem;">
+                        <h2>Generated Reports</h2>
+                        <table class="table">
+                            <thead><tr><th>Name</th><th>Type</th><th>Date</th><th>Size</th><th></th></tr></thead>
+                            <tbody id="reportsTableBody"><tr><td colspan="5" style="text-align:center">Loading...</td></tr></tbody>
+                        </table>
+                    </div>
+                    <h2 style="margin-bottom:1rem;">Generate New Report</h2>
+                    <div class="report-gen-grid" id="reportGenGrid">
+                        <div class="report-gen-card" onclick="generateReportType('field')"><i class="fas fa-map"></i><h4>Field Performance</h4><p style="font-size:0.8rem;color:var(--fos-text-secondary)">Generate →</p></div>
+                        <div class="report-gen-card" onclick="generateReportType('pest')"><i class="fas fa-bug"></i><h4>Pest Analysis</h4><p style="font-size:0.8rem;color:var(--fos-text-secondary)">Generate →</p></div>
+                        <div class="report-gen-card" onclick="generateReportType('yield')"><i class="fas fa-seedling"></i><h4>Yield Prediction</h4><p style="font-size:0.8rem;color:var(--fos-text-secondary)">Generate →</p></div>
+                        <div class="report-gen-card" onclick="generateReportType('billing')"><i class="fas fa-file-invoice"></i><h4>Billing Summary</h4><p style="font-size:0.8rem;color:var(--fos-text-secondary)">Generate →</p></div>
+                    </div>
+                </div>
+
+                <!-- SETTINGS + BILLING PAGE -->
+                <div class="page" id="settings-page">
+                    <div class="page-header">
+                        <h1><i class="fas fa-cog"></i> Billing & Settings</h1>
+                    </div>
+                    <div class="settings-tabs">
+                        <button class="settings-tab active" data-tab="profile">Profile</button>
+                        <button class="settings-tab" data-tab="billing">Billing</button>
+                        <button class="settings-tab" data-tab="notifications">Notifications</button>
+                        <button class="settings-tab" data-tab="security">Security</button>
+                    </div>
+                    <div class="settings-panel active" id="tab-profile">
                         <div class="card">
-                            <h2>Actions</h2>
-                            <button class="login-btn" id="generateBill" style="margin-bottom:1rem;"
-                                onclick="generatePDF()"><i class="fas fa-file-pdf"></i> Generate PDF</button>
-                            <button class="login-btn" id="approveBill" style="background:#10b981;"
-                                onclick="approveJob()"><i class="fas fa-check"></i> Approve & Complete</button>
+                            <h2>Profile Information</h2>
+                            <div class="form-group"><label>Full Name</label><input class="form-control" id="setFullName"></div>
+                            <div class="form-group"><label>Email</label><input class="form-control" id="setEmail" type="email"></div>
+                            <div class="form-group"><label>Language</label>
+                                <select class="form-control" id="setLanguage"><option value="en">English</option><option value="ta">Tamil / தமிழ்</option><option value="both">Bilingual</option></select>
+                            </div>
+                            <div class="form-group"><label>Units</label>
+                                <select class="form-control" id="setUnits"><option value="metric">Metric</option><option value="imperial">Imperial</option></select>
+                            </div>
+                            <button class="login-btn" onclick="saveSettings()">Save Changes</button>
+                        </div>
+                    </div>
+                    <div class="settings-panel" id="tab-billing">
+                        <div class="grid-2">
+                            <div class="card">
+                                <h2>Invoice</h2>
+                                <p style="margin:0.5rem 0;"><strong>Job #:</strong> <span id="jobNumber">JOB-</span></p>
+                                <p style="margin:0.5rem 0;"><strong>Date:</strong> <span id="billDate"></span></p>
+                                <p style="margin:0.5rem 0;"><strong>Operator:</strong> <span id="billOperator">-</span></p>
+                                <p style="margin:0.5rem 0;"><strong>Field:</strong> <span id="billField">-</span></p>
+                                <p style="margin:0.5rem 0;"><strong>Area:</strong> <span id="billArea">0</span> acres</p>
+                            </div>
+                            <div class="card">
+                                <h2>Actions</h2>
+                                <button class="login-btn" style="margin-bottom:1rem;" onclick="generatePDF()"><i class="fas fa-file-pdf"></i> Generate PDF</button>
+                                <button class="login-btn" style="background:var(--fos-risk-low,#10B981);" onclick="approveJob()"><i class="fas fa-check"></i> Approve & Complete</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="settings-panel" id="tab-notifications">
+                        <div class="card">
+                            <h2>Notification Preferences</h2>
+                            <label style="display:flex;gap:0.5rem;align-items:center;margin:0.75rem 0;">
+                                <input type="checkbox" id="setNotifications" checked> Enable push notifications for critical alerts
+                            </label>
+                            <button class="login-btn" onclick="saveSettings()">Save Changes</button>
+                        </div>
+                    </div>
+                    <div class="settings-panel" id="tab-security">
+                        <div class="card">
+                            <h2>Security</h2>
+                            <p style="color:var(--fos-text-secondary);margin-bottom:1rem;">Session tokens are stored securely. Log out on shared devices.</p>
+                            <button class="page-btn" id="settingsLogoutBtn"><i class="fas fa-sign-out-alt"></i> Log Out</button>
                         </div>
                     </div>
                 </div>
 
+                <!-- legacy billing anchor (hidden, IDs preserved for JS) -->
+                <div style="display:none" id="legacy-billing-ids"></div>
+
             </div><!-- end main-content -->
+            </div><!-- end content-area -->
         </div><!-- end main-wrapper -->
     </div><!-- end app-container -->
 
@@ -5423,6 +5570,10 @@
             const sn = document.getElementById('sidebarName'); if (sn) sn.textContent = name;
             const sa = document.getElementById('sidebarAvatar'); if (sa) sa.textContent = name.charAt(0).toUpperCase();
             const sr = document.getElementById('sidebarRole'); if (sr) sr.textContent = type === 'admin' ? 'Manager' : 'Farm Operator';
+            const hn = document.getElementById('headerName'); if (hn) hn.textContent = name.split(' ')[0] || name;
+            const ha = document.getElementById('headerAvatar'); if (ha) ha.textContent = name.charAt(0).toUpperCase();
+            const hr = document.getElementById('headerRole'); if (hr) hr.textContent = type === 'admin' ? 'Manager' : 'Farm Operator';
+            const dg = document.getElementById('dashGreetingName'); if (dg) dg.textContent = name.split(' ')[0] || name;
             const today = new Date();
             const bd = document.getElementById('billDate'); if (bd) bd.textContent = today.toLocaleDateString('en-IN');
             const jn = document.getElementById('jobNumber'); if (jn) jn.textContent = 'JOB-' + today.getTime().toString().slice(-6);
@@ -5461,8 +5612,9 @@
            FIX: browser history API, prefetch, goToPage compatibility
         ───────────────────────────────────────────────────────────── */
         const PAGE_STEP_MAP = {
-            dashboard: 1, scan: 1, results: 2, purchase: 3,
-            dryrun: 4, dispensing: 4, billing: 5, hardware: 1, history: 1,
+            dashboard: 1, scan: 1, fieldmap: 1, results: 2, purchase: 3,
+            dryrun: 4, dispensing: 4, settings: 5, billing: 5, reports: 1,
+            hardware: 1, history: 1,
         };
 
         class NavigationStateMachine {
@@ -5479,6 +5631,9 @@
             }
 
             _apply(pageName) {
+                const steps = document.querySelector('.progress-steps');
+                const workflowPages = ['scan', 'results', 'purchase', 'dryrun', 'dispensing', 'settings'];
+                if (steps) steps.classList.toggle('hidden', !workflowPages.includes(pageName));
                 // Hide all pages
                 document.querySelectorAll('.page').forEach(p => {
                     p.classList.remove('active'); p.style.display = 'none';
@@ -5507,12 +5662,10 @@
                     dispensing: () => dispLoadCalibration(),
                     hardware: () => renderHardwarePage(),
                     dashboard: () => Promise.all([loadUserHistory(), loadDashboardStats()]),
-                    billing: () => {
-                        const bd = document.getElementById('billDate');
-                        const jn = document.getElementById('jobNumber');
-                        if (bd && !bd.textContent) bd.textContent = new Date().toLocaleDateString('en-IN');
-                        if (jn && jn.textContent === 'JOB-') jn.textContent = 'JOB-' + Date.now().toString().slice(-6);
-                    },
+                    fieldmap: () => loadFieldMap(),
+                    reports: () => loadReportsPage(),
+                    settings: () => { loadSettings(); const bd = document.getElementById('billDate'); if (bd && !bd.textContent) bd.textContent = new Date().toLocaleDateString('en-IN'); },
+                    billing: () => appNav.navigate('settings'),
                     dryrun: () => { if (typeof drDrawChart === 'function') drDrawChart(); },
                 };
                 try {
@@ -5674,56 +5827,210 @@
 
             const tb2 = document.getElementById('dashboardHistory'); if (!tb2) return;
             const frag2 = document.createDocumentFragment();
-            scans.slice(0, 5).forEach(item => {
+            scans.slice(0, 8).forEach(item => {
                 const row = document.createElement('tr');
+                const scanId = (item.id || '').slice(0, 8).toUpperCase() || '—';
+                const when = item.scanned_at ? new Date(item.scanned_at).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' }) : '—';
                 if (item.type === 'ai_prediction') {
                     row.innerHTML = `
-                        <td>${item.scanned_at ? new Date(item.scanned_at).toLocaleDateString('en-IN') : '—'}</td>
-                        <td>${item.crop || '—'} <span class="ai-badge" style="font-size:0.5rem;padding:1px 3px;">AI</span></td>
+                        <td>${scanId}</td>
+                        <td>${item.crop || '—'}</td>
                         <td>${item.primary_pest || '—'}</td>
-                        <td><span class="badge success">AI Analysis</span></td>
-                    `;
+                        <td><span class="badge active">AI</span></td>
+                        <td>${when}</td>`;
                 } else {
-                    const sev = (item.severity || '').toLowerCase();
-                    const bc = sev === 'high' || sev === 'critical' ? 'danger' : sev === 'medium' ? 'warning' : 'success';
-                    row.innerHTML = `<td>${item.scanned_at ? new Date(item.scanned_at).toLocaleDateString('en-IN') : '—'}</td><td>${item.field_name || '—'}</td><td>${item.disease_name || '—'}</td><td><span class="badge ${bc}">${item.severity || '—'}</span></td>`;
+                    const sev = (item.severity || 'low').toLowerCase();
+                    const bc = sev === 'high' || sev === 'critical' ? 'high' : sev === 'medium' ? 'medium' : 'low';
+                    row.innerHTML = `
+                        <td>${scanId}</td>
+                        <td>${item.field_name || '—'} / ${item.crop_type || '—'}</td>
+                        <td>${item.disease_name || '—'}</td>
+                        <td><span class="risk-badge ${bc}">${item.severity || 'Low'}</span></td>
+                        <td>${when}</td>`;
+                    row.style.cursor = 'pointer';
+                    row.onclick = () => loadScanFromHistory(item);
                 }
                 frag2.appendChild(row);
             });
             tb2.innerHTML = ''; tb2.appendChild(frag2);
+            _updateCriticalAlert(scans);
         }
 
+        function _updateCriticalAlert(scans) {
+            const banner = document.getElementById('criticalAlert');
+            const text = document.getElementById('criticalAlertText');
+            if (!banner) return;
+            const critical = (scans || []).find(s => ['high', 'critical'].includes((s.severity || '').toLowerCase()));
+            if (critical) {
+                banner.style.display = 'flex';
+                if (text) text.textContent = `${critical.disease_name || 'Pest'} detected in ${critical.field_name || 'Field'} — immediate action recommended.`;
+            } else {
+                banner.style.display = 'none';
+            }
+        }
+
+        async function loadActivityFeed() {
+            if (!state.currentUser) return;
+            const feed = document.getElementById('liveActivityFeed');
+            if (!feed) return;
+            try {
+                const data = await apiGet(`/api/activity?user_id=${state.currentUser.id}&limit=12`);
+                const events = data?.data || [];
+                if (!events.length) {
+                    feed.innerHTML = '<div class="activity-item"><i class="fas fa-info-circle"></i><div>No recent activity</div></div>';
+                    return;
+                }
+                feed.innerHTML = events.map(e => `
+                    <div class="activity-item">
+                        <i class="fas fa-${e.type === 'scan' ? 'camera' : 'bolt'}"></i>
+                        <div><div>${e.message}</div><time>${e.time ? new Date(e.time).toLocaleString('en-IN') : ''}</time></div>
+                    </div>`).join('');
+            } catch (e) {
+                feed.innerHTML = '<div class="activity-item"><i class="fas fa-wifi-slash"></i><div>Activity feed offline</div></div>';
+            }
+        }
+
+        async function loadFieldMap(filter = 'all') {
+            const grid = document.getElementById('fieldMapGrid');
+            if (!grid) return;
+            try {
+                const data = await apiGet('/api/fields');
+                const fields = (data?.data || []).filter(f => filter === 'all' || (f.risk_level || '').toLowerCase() === filter);
+                const summary = data?.summary || {};
+                const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+                set('mapHighCount', summary.high || 0);
+                set('mapMedCount', summary.medium || 0);
+                set('mapLowCount', summary.low || 0);
+                set('mapTotalArea', (summary.total_area || 0).toFixed(1));
+                grid.innerHTML = '';
+                fields.forEach(f => {
+                    const cell = document.createElement('div');
+                    cell.className = `field-cell ${(f.risk_level || 'low').toLowerCase()}`;
+                    cell.title = `${f.field_name} (${f.crop_type}) — ${f.risk_level} risk`;
+                    cell.textContent = f.field_code || '';
+                    cell.onclick = () => showNotification(`${f.field_name}: ${f.risk_level} risk`, 'info');
+                    grid.appendChild(cell);
+                });
+            } catch (e) {
+                grid.innerHTML = '<div style="padding:2rem;color:var(--fos-text-secondary)">Unable to load field map</div>';
+            }
+        }
+
+        async function loadReportsPage() {
+            if (!state.currentUser) return;
+            const el = id => document.getElementById(id);
+            try {
+                const stats = await apiGet(`/api/user/${state.currentUser.id}/stats`);
+                const d = stats?.data || stats?.success && stats.data ? stats.data : {};
+                if (stats?.status === 'success' || stats?.success) {
+                    const sd = stats.data || d;
+                    if (el('rptTotalScans')) el('rptTotalScans').textContent = sd.total_scans || 0;
+                    if (el('rptArea')) el('rptArea').textContent = sd.total_area || 0;
+                    if (el('rptPests')) el('rptPests').textContent = sd.fields_at_risk || 0;
+                    if (el('rptSavings')) el('rptSavings').textContent = sd.est_savings || '₹0';
+                }
+                const rpt = await apiGet(`/api/reports?user_id=${state.currentUser.id}`);
+                const tb = document.getElementById('reportsTableBody');
+                if (tb && rpt?.data) {
+                    tb.innerHTML = rpt.data.length ? rpt.data.map(r => `
+                        <tr>
+                            <td>${r.name || r.job_number || '—'}</td>
+                            <td>${r.type || '—'}</td>
+                            <td>${r.date ? new Date(r.date).toLocaleDateString('en-IN') : '—'}</td>
+                            <td>${r.file_size_kb ? r.file_size_kb + ' KB' : '—'}</td>
+                            <td><button class="page-btn" onclick="generatePDF()">Download</button></td>
+                        </tr>`).join('') : '<tr><td colspan="5" style="text-align:center">No reports yet</td></tr>';
+                }
+                _drawReportsChart();
+            } catch (e) { console.warn('[FIELD OS] Reports load failed:', e); }
+        }
+
+        function _drawReportsChart() {
+            const canvas = document.getElementById('reportsLineChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.parentElement?.clientWidth || 600;
+            canvas.width = w; canvas.height = 120;
+            ctx.clearRect(0, 0, w, 120);
+            const pts = (state.scanHistory || []).slice(0, 12).reverse();
+            if (pts.length < 2) return;
+            ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--fos-accent') || '#A3E635';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            pts.forEach((p, i) => {
+                const x = 40 + (i / (pts.length - 1)) * (w - 60);
+                const y = 100 - (parseFloat(p.confidence) || 0.5) * 80;
+                i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+        }
+
+        window.generateReportType = async function (type) {
+            try {
+                const r = await apiPost('/api/report/generate', { report_type: type, user_id: state.currentUser?.id });
+                showNotification(r?.message || `Report (${type}) generated`, 'success');
+                loadReportsPage();
+            } catch (e) { showNotification('Report generation failed', 'error'); }
+        };
+
+        async function loadSettings() {
+            if (!state.currentUser) return;
+            try {
+                const data = await apiGet(`/api/settings/${state.currentUser.id}`);
+                if (data?.status === 'success' && data.data) {
+                    const d = data.data;
+                    const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? el.value; };
+                    set('setFullName', d.full_name || state.currentUser.full_name);
+                    set('setEmail', d.email || '');
+                    set('setLanguage', d.language || 'en');
+                    set('setUnits', d.units || 'metric');
+                    const n = document.getElementById('setNotifications');
+                    if (n) n.checked = d.notifications !== 0;
+                }
+            } catch (e) { console.warn('[FIELD OS] Settings load failed:', e); }
+        }
+
+        window.saveSettings = async function () {
+            if (!state.currentUser) return;
+            const payload = {
+                full_name: document.getElementById('setFullName')?.value,
+                email: document.getElementById('setEmail')?.value,
+                language: document.getElementById('setLanguage')?.value,
+                units: document.getElementById('setUnits')?.value,
+                notifications: document.getElementById('setNotifications')?.checked ? 1 : 0,
+            };
+            try {
+                const r = await apiPost(`/api/settings/${state.currentUser.id}`, payload);
+                showNotification(r?.message || 'Settings saved', 'success');
+            } catch (e) { showNotification('Failed to save settings', 'error'); }
+        };
+
+        async function fetchApiConfig() {
+            try {
+                const r = await fetch(API_BASE_URL + '/api/config');
+                const d = await r.json();
+                if (d.supabase_url) SUPABASE_URL = d.supabase_url;
+                if (d.supabase_anon_key) SUPABASE_ANON_KEY = d.supabase_anon_key;
+            } catch (e) { /* use defaults */ }
+        }
         async function loadDashboardStats() {
             if (!state.currentUser) return;
             const el = id => document.getElementById(id);
             try {
-                if (el('totalScans')) el('totalScans').textContent = state.scanHistory.length;
-                const totalArea = (state.scanHistory || []).reduce((s, x) => s + (parseFloat(x.area_acres) || 0), 0);
-                if (el('totalArea')) el('totalArea').textContent = totalArea.toFixed(1) + ' acres';
-
-                if (state.scanHistory && state.scanHistory.length > 0) {
-                    const pc = {};
-                    state.scanHistory.forEach(s => {
-                        const name = s.disease_name || s.primary_pest || 'Unknown';
-                        pc[name] = (pc[name] || 0) + 1;
-                    });
-                    const sortedPests = Object.entries(pc).sort((a, b) => b[1] - a[1]);
-                    if (el('mostCommonPest')) el('mostCommonPest').textContent = sortedPests[0]?.[0] || '—';
-
-                    const sm = { high: 3, medium: 2, low: 1, critical: 4, none: 0 };
-                    const totalSeverity = state.scanHistory.reduce((s, x) => s + (sm[(x.severity || '').toLowerCase()] || 0), 0);
-                    const av = totalSeverity / state.scanHistory.length;
-                    if (el('avgSeverity')) el('avgSeverity').textContent = av > 2.5 ? 'High' : av > 1.5 ? 'Medium' : 'Low';
-                }
-            } catch (e) { console.warn('[FIELD OS] Dashboard UI update failed:', e); }
-
-            try {
                 const data = await apiGet(`/api/user/${state.currentUser.id}/stats`);
-                if (data?.status === 'success' && data.data) {
-                    if (el('totalJobs')) el('totalJobs').textContent = data.data.total_jobs || 0;
-                    if (el('avgEfficiency')) el('avgEfficiency').textContent = data.data.avg_efficiency || '0%';
-                    if (el('pesticideSaved')) el('pesticideSaved').textContent = data.data.pesticide_saved || '0L';
+                const ok = data?.status === 'success' || data?.success;
+                if (ok && data.data) {
+                    const d = data.data;
+                    if (el('totalFields')) el('totalFields').textContent = d.total_fields || d.total_scans || 0;
+                    if (el('fieldsAtRisk')) el('fieldsAtRisk').textContent = d.fields_at_risk || 0;
+                    if (el('avgEfficiency')) el('avgEfficiency').textContent = d.avg_efficiency || `${d.efficiency || 0}%`;
+                    if (el('estSavings')) el('estSavings').textContent = d.est_savings || '₹0';
+                    const hp = Math.min(100, Math.max(0, 100 - (d.fields_at_risk || 0) * 3));
+                    if (el('healthRingValue')) el('healthRingValue').textContent = `${hp}%`;
+                    const arc = document.getElementById('healthRingArc');
+                    if (arc) arc.setAttribute('stroke-dashoffset', String(188.5 * (1 - hp / 100)));
                 }
+                loadActivityFeed();
             } catch (e) { console.warn('[FIELD OS] Stats fetch failed:', e); }
         }
 
@@ -6646,6 +6953,51 @@
             }
             if (el('resultPesticideQty')) el('resultPesticideQty').innerHTML = `${pq} <span class="info-unit">L</span>`;
             if (el('resultWaterQty')) el('resultWaterQty').innerHTML = `${wq} <span class="info-unit">L</span>`;
+
+            if (el('qaArea')) el('qaArea').textContent = area;
+            if (el('qaInfest')) el('qaInfest').textContent = (area * sevScore * 0.3).toFixed(1) + ' ac';
+            if (el('qaSeverity')) el('qaSeverity').textContent = Math.round(sevScore * 100) + '%';
+            if (el('qaTrend')) el('qaTrend').textContent = sevScore > 0.7 ? '↑ Rising' : '↓ Stable';
+            _drawQuantCharts(dets);
+        }
+
+        function _drawQuantCharts(dets) {
+            const donut = document.getElementById('pestDonutChart');
+            const line = document.getElementById('severityLineChart');
+            const accent = getComputedStyle(document.documentElement).getPropertyValue('--fos-accent').trim() || '#A3E635';
+            if (donut) {
+                const ctx = donut.getContext('2d');
+                donut.width = donut.parentElement?.clientWidth || 300;
+                const cx = donut.width / 2, cy = 90, r = 60;
+                ctx.clearRect(0, 0, donut.width, 180);
+                const total = dets.reduce((s, d) => s + (d.count || 1), 0);
+                let start = 0;
+                const colors = [accent, '#F59E0B', '#EF4444', '#3B82F6'];
+                dets.forEach((d, i) => {
+                    const slice = ((d.count || 1) / total) * Math.PI * 2;
+                    ctx.beginPath(); ctx.moveTo(cx, cy);
+                    ctx.arc(cx, cy, r, start, start + slice);
+                    ctx.closePath(); ctx.fillStyle = colors[i % colors.length]; ctx.fill();
+                    start += slice;
+                });
+                ctx.beginPath(); ctx.arc(cx, cy, r * 0.55, 0, Math.PI * 2);
+                ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--fos-bg-card').trim() || '#1A1F24';
+                ctx.fill();
+            }
+            if (line && state.scanHistory?.length) {
+                const ctx = line.getContext('2d');
+                line.width = line.parentElement?.clientWidth || 300;
+                ctx.clearRect(0, 0, line.width, 180);
+                const pts = state.scanHistory.slice(0, 10).reverse();
+                ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.beginPath();
+                pts.forEach((p, i) => {
+                    const x = 30 + (i / Math.max(pts.length - 1, 1)) * (line.width - 50);
+                    const sm = { high: 0.9, medium: 0.6, low: 0.3, critical: 1 };
+                    const y = 150 - (sm[(p.severity || '').toLowerCase()] || 0.5) * 120;
+                    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                });
+                ctx.stroke();
+            }
         }
 
         /* ─────────────────────────────────────────────────────────────
@@ -6721,6 +7073,7 @@
                 frag.appendChild(card);
             });
             recs.innerHTML = ''; recs.appendChild(frag);
+            _loadProductCarousel();
 
             // Event delegation — one listener
             recs.addEventListener('click', e => {
@@ -6733,6 +7086,52 @@
                 }
             });
         }
+
+        state.cart = state.cart || [];
+
+        async function _loadProductCarousel() {
+            const carousel = document.getElementById('productCarousel');
+            if (!carousel) return;
+            try {
+                const data = await apiGet('/api/products', { cache: true });
+                const products = data?.data || [];
+                carousel.innerHTML = products.map(p => `
+                    <div class="product-card-v2">
+                        <h4 style="font-size:0.9rem;margin-bottom:0.5rem;">${p.name}</h4>
+                        <div class="price">₹${p.price}</div>
+                        <p style="font-size:0.75rem;color:var(--fos-text-secondary)">${p.unit}</p>
+                        <button class="page-btn next" style="margin-top:0.75rem;width:100%;font-size:0.75rem;padding:0.4rem;" onclick="addToCart('${p.id}','${p.name.replace(/'/g, '')}',${p.price})">Add to Cart</button>
+                    </div>`).join('');
+            } catch (e) { carousel.innerHTML = '<p style="color:var(--fos-text-secondary)">Products unavailable</p>'; }
+        }
+
+        window.addToCart = function (id, name, price) {
+            const existing = state.cart.find(c => c.id === id);
+            if (existing) existing.qty++; else state.cart.push({ id, name, price, qty: 1 });
+            _renderCart();
+            showNotification(`Added ${name} to cart`, 'success');
+        };
+
+        function _renderCart() {
+            const c = document.getElementById('cartItems');
+            const t = document.getElementById('cartTotal');
+            if (!c) return;
+            if (!state.cart.length) { c.innerHTML = '<p style="color:var(--fos-text-secondary)">No items yet</p>'; if (t) t.textContent = '₹0'; return; }
+            let total = 0;
+            c.innerHTML = state.cart.map(item => {
+                total += item.price * item.qty;
+                return `<div class="cart-item"><span>${item.name}</span><div class="qty-control"><button onclick="changeQty('${item.id}',-1)">−</button><span>${item.qty}</span><button onclick="changeQty('${item.id}',1)">+</button></div></div>`;
+            }).join('');
+            if (t) t.textContent = '₹' + total.toLocaleString('en-IN');
+        }
+
+        window.changeQty = function (id, delta) {
+            const item = state.cart.find(c => c.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) state.cart = state.cart.filter(c => c.id !== id);
+            _renderCart();
+        };
 
         /* ─────────────────────────────────────────────────────────────
            SECTION 26: HARDWARE PAGE
@@ -6867,18 +7266,31 @@
 
         function _runDiagnostics(type) {
             const rd = document.getElementById('diagnostics-results'); if (!rd) return;
-            rd.innerHTML = '';
-            const tests = ['Battery System Check', 'Pump Pressure Test', 'Sensor Network Scan', 'Safety Interlocks Test', 'Communication Systems', 'Calibration Verification'];
-            let idx = 0;
-            const quick = type === 'quick';
-            const run = () => {
-                if (idx >= (quick ? 3 : tests.length)) { rd.innerHTML += '<div style="margin-top:10px;padding:10px;background:rgba(255,255,255,0.05);border-radius:6px;color:#10b981;">✅ Diagnostics complete</div>'; showNotification('Diagnostics completed', 'success'); return; }
-                const passed = Math.random() > 0.2;
-                const d = document.createElement('div'); d.className = `test-item ${passed ? 'passed' : 'failed'}`;
-                d.innerHTML = `<span class="test-name">${tests[idx]}</span><span class="test-status ${passed ? 'passed' : 'failed'}">${passed ? 'PASSED' : 'FAILED'}</span>`;
-                rd.appendChild(d); idx++; setTimeout(run, quick ? 400 : 700);
-            };
-            run();
+            rd.innerHTML = '<div style="padding:8px;color:var(--fos-text-secondary)">Running hardware self-test...</div>';
+            apiPost('/api/hardware/test', {}).then(res => {
+                rd.innerHTML = '';
+                const results = res?.test_results || {};
+                Object.entries(results).forEach(([name, passed]) => {
+                    const d = document.createElement('div');
+                    d.className = `test-item ${passed ? 'passed' : 'failed'}`;
+                    d.innerHTML = `<span class="test-name">${name}</span><span class="test-status ${passed ? 'passed' : 'failed'}">${passed ? 'PASSED' : 'FAILED'}</span>`;
+                    rd.appendChild(d);
+                });
+                rd.innerHTML += '<div style="margin-top:10px;padding:10px;background:var(--fos-accent-glow);border-radius:6px;color:var(--fos-accent);">✅ Diagnostics complete (API)</div>';
+                showNotification('Diagnostics completed', 'success');
+            }).catch(() => {
+                const tests = ['Battery System Check', 'Pump Pressure Test', 'Sensor Network Scan'];
+                let idx = 0;
+                rd.innerHTML = '';
+                const run = () => {
+                    if (idx >= tests.length) { showNotification('Diagnostics completed (local)', 'success'); return; }
+                    const passed = Math.random() > 0.2;
+                    const d = document.createElement('div'); d.className = `test-item ${passed ? 'passed' : 'failed'}`;
+                    d.innerHTML = `<span class="test-name">${tests[idx]}</span><span class="test-status ${passed ? 'passed' : 'failed'}">${passed ? 'PASSED' : 'FAILED'}</span>`;
+                    rd.appendChild(d); idx++; setTimeout(run, 500);
+                };
+                run();
+            });
         }
 
         function _exportHardwareReport() {
@@ -7609,7 +8021,45 @@
             }
 
             // Init Supabase
+            await fetchApiConfig();
             initSupabase();
+
+            // Settings tabs
+            document.querySelectorAll('.settings-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.settings-tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.settings-panel').forEach(p => p.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById('tab-' + tab.dataset.tab)?.classList.add('active');
+                });
+            });
+            document.getElementById('settingsLogoutBtn')?.addEventListener('click', () => document.getElementById('sidebarLogout')?.click());
+
+            // Field map risk filters
+            document.querySelectorAll('#fieldmap-page .filter-pill').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#fieldmap-page .filter-pill').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    loadFieldMap(btn.dataset.risk);
+                });
+            });
+
+            // Sidebar simulation toggle
+            document.getElementById('sidebarSimToggle')?.addEventListener('click', function () {
+                this.classList.toggle('on');
+                _toggleSimModal();
+            });
+
+            // Global search
+            document.getElementById('globalSearch')?.addEventListener('input', _debounce((e) => {
+                const q = e.target.value.trim().toLowerCase();
+                if (!q) return;
+                const match = (state.scanHistory || []).find(s =>
+                    (s.field_name || '').toLowerCase().includes(q) ||
+                    (s.disease_name || '').toLowerCase().includes(q)
+                );
+                if (match) { loadScanFromHistory(match); showNotification(`Found: ${match.field_name}`, 'info'); }
+            }, 300));
 
             // Init dispensing gauges (safe even if page not visible)
             dispUpdateGaugeSvg('dispPressureArc', 'dispPressureVal', 3.0, 1, 6, 4.5, 3.5);
