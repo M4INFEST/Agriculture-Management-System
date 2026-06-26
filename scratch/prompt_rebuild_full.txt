@@ -1,0 +1,88 @@
+<USER_REQUEST>
+# FieldOS ∞ v2 — Master Rebuild Prompt
+## "Antigravity Agent" Architecture Upgrade
+
+---
+
+## CONTEXT BRIEF (Read Before Everything)
+
+You are rebuilding **FieldOS ∞**, a Tamil Nadu agricultural field management system for real Indian farmers. The current system is functional but fragile. Your job is to architect and implement its next evolution — a modular, production-grade, offline-first, AI-powered agricultural OS.
+
+**The system's soul:** A subsistence farmer in rural Tamil Nadu with low digital literacy must be able to use this system to scan crops for disease, schedule safe chemical sprays, and get real-time AI recommendations — even with zero internet. The UI must speak Tamil. Failures must be silent-safe. The AI must never hallucinate a dangerous chemical recommendation.
+
+**Existing stack (keep these, upgrade around them):**
+- Backend: Python/Flask, SQLite (WAL mode), YOLOv8n.pt for pest detection
+- Frontend: Vanilla HTML/CSS/JS (single-file, 387KB — needs modularization)
+- Cloud sync: Supabase (dual-write pattern — keep this)
+- Startup: PowerShell script (`start_servers.ps1`) on Windows
+- Weather: Open-Meteo API (no key needed)
+- Safety: 8-layer interlock system (DO NOT TOUCH — it's 5/5 quality)
+
+---
+
+## PHASE 1 — CRITICAL FIXES (Do These First)
+
+### Fix 1: CORS & Frontend Serving
+**Problem:** `start_servers.ps1` opens `frontend/index.html` as `file://`, which blocks all `fetch()` calls to `http://127.0.0.1:5000` due to CORS policy in most browsers.
+
+**Solution:** Add a static file serving route to `main1.py` so Flask itself serves the frontend:
+
+```python
+# In main1.py, update Flask initialization:
+app = Flask(
+    __name__,
+    static_folder='../frontend',
+    static_url_path='/static'
+)
+
+@app.route('/')
+def serve_frontend():
+    return send_from_directory('../frontend', 'index.html')
+
+@app.route('/<path:path>')
+def serve_static(path):
+    return send_from_directory('../frontend', path)
+```
+
+Then update `start_servers.ps1` Step 4
+<truncated 25362 bytes>
+(8000/8001 → 5000/5001) or remove docker-compose
+```
+
+---
+
+## SUCCESS METRICS (How to Know It Worked)
+
+After Phase 1-3 are complete, verify:
+
+- [ ] `start_servers.ps1` → browser opens `http://127.0.0.1:5000` → login works → no CORS errors in DevTools console
+- [ ] Supabase key no longer visible in View Source
+- [ ] Restart the server → existing sessions still valid (SECRET_KEY persists)
+- [ ] `/health` endpoint returns `"ml_models_enabled": true`
+- [ ] Disease scan returns `"source": "yolo"` not `"source": "mock"`
+- [ ] `/api/stream` SSE connection stays open > 60 seconds
+- [ ] Weather risk score appears in frontend without manual refresh
+- [ ] `stop_servers.ps1` cleanly kills both ports
+- [ ] Tamil rationale text appears in scan results
+
+---
+
+## CONSTRAINTS (Never Violate These)
+
+1. **Safety interlock is sacred** — `AntrigravityAgent.analyze_image()` MUST call `safety.check_all()` before every recommendation. No exceptions.
+2. **Chemicals from approved list only** — never generate chemical names from ML inference. Only from the Tamil Nadu approved lookup table in `chemical.py`.
+3. **Offline-first preserved** — every new feature must work with `is_online = false`. SSE should reconnect with exponential backoff.
+4. **Tamil language preserved** — every user-facing recommendation must have a `tamil` field.
+5. **Audit trail unbroken** — every agent decision must be logged to `AuditChain` with a hash.
+6. **Windows compatibility** — no Linux-only dependencies. Use `waitress` not `gunicorn`. Use `Path()` not hardcoded `/`.
+7. **Supabase anon key** — must never appear in any file tracked by git. Must be in `.env` only.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-25T11:08:27+05:30.
+
+The user's current state is as follows:
+Active Document: c:\Users\ashiqreshi\Desktop\models\backend\main1.py (LANGUAGE_PYTHON)
+Cursor is on line: 1
+Other open documents:
+- c:\Users\ashiqreshi\Desktop\models\backend\main1.py (LANGUAGE_PYTHON)
+</ADDITIONAL_METADATA>

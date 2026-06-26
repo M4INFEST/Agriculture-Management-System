@@ -1,0 +1,53 @@
+{
+  "report_id": "9a397c35-50b7-4f94-b2bd-6cb823964b39",
+  "report_type": "shutdown",
+  "period": {
+    "start": "2026-06-25T11:30:47.984480",
+    "end": "2026-06-25T11:30:48.434068"
+  },
+  "generated_at": "2026-06-25T11:30:48.434068",
+  "system_summary": {
+    "system": {
+      "status": "SHUTDOWN",
+      "uptime_hours": 0.0,
+      "uptime_seconds": 11.3,
+      "start_time": "2026-06-25T11:30:47.984480",
+      "current_farmer": null,
+      "current_crop": null,
+      "emergency_stop": false,
+      "simulation_mode": true
+    },
+    "operations": {
+      "completed": 0,
+      "pests_detected": 0,
+      "chemical_used_ml": 0.0
+    },
+    "database": {
+      "users_count": 4,
+      "farmers_count": 0,
+      "crops_count": 0,
+      "pest_detections_count": 0,
+      "spray_operations_count": 0,
+      "chemical_inventory_count": 0,
+      "audit_trail_count": 0,
+      "disease_scans_count": 0,
+      "dry_run_calibrations_count": 0,
+      "dispensing_logs_count": 0,
+      "billing_reports_count": 0,
+      "preliminary_assessments_count": 0,
+      "database_size_mb": 0.33,
+      "last_backup_hours": 0.0
+    },
+    "pest_detection": {
+      "status": "no_data"
+    },
+    "hardware": {
+      "battery_pct": 85.0,
+      "tank_pct": 100.0,
+      "pressure_bar": 0.0,
+      "connected": true,
+      "emergency_stop": false,
+      "motor_temp_c": 25
+    }
+  }
+}
