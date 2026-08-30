@@ -39,7 +39,6 @@ It is designed with a distributed Edge-to-Cloud architecture capable of processi
 ## 📷 Computer Vision
 
 * ESP32-CAM integration
-* Drone image support
 * Webcam support
 * Live object detection
 * Bounding box visualization
